@@ -212,7 +212,7 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
     - Videos y preguntas del cepillo.
   - **Landing nueva (estándar):** 12 fotos hechas con Codex desde la foto real (`herramientas/prompts-espejo-dvr-2026-11-19.md`), 12 banners (`herramientas/banners-espejo-dvr.sh`) y plantilla de `herramientas/plantilla-espejo-dvr.mjs`.
     - Respaldo en `respaldos/2026-11-19-product.espejo-retrovisor.json`.
-    - Está en la copia **`Tovelya - espejo DVR (prueba)` (`182890463479`)**, copia del tema en vivo del 2026-11-19. **Sin publicar.**
+    - Está en el tema `Tovelya - espejo DVR (prueba)` (`182890463479`), copia del tema en vivo del 2026-11-19. **Samuel lo publicó el 2026-11-28: es el tema en vivo (MAIN).**
     - Sin videos: el proveedor no mandó ninguno.
     - La galería del producto quedó con 7 fotos nuevas. Se quitaron las del proveedor, pero los archivos siguen en Shopify.
   - **Ojo:** otra IA escribe en el tema en vivo; el 2026-11-19 cambió `AGENTS.md` y la plantilla del espejo. Antes de publicar una copia, revisar que no se pierda nada nuevo del tema en vivo.
