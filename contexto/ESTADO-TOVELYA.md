@@ -199,6 +199,23 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
       - Se arman con `herramientas/happy-ugc-senor.sh` y `happy-ugc-muchacha.sh` (ffmpeg). Los originales y las voces quedan solo en la sesión; para rehacerlos hay que volver a subir los videos y generar las voces.
       - **Riesgos:** los videos son de otros creadores (pueden reclamar derechos) y en el del señor los labios no cuadran del todo con la voz nueva.
     - **Para más videos** se le sugirió pedirle al proveedor los videos sin subtítulos y de la versión en tarro, o grabar uno propio cuando llegue el producto.
+- **Espejo retrovisor con doble cámara DVR (2026-11-19, landing rehecha el 2026-11-28)**: producto de Dropi (ID 1077944, proveedor "Tienda de Clicks", bodega Bogotá).
+  - **Costo y precio:** costo $45.000 (Dropi sugiere $80.000). Precio **$119.900**, sacado con la fórmula de la tienda.
+    - La otra IA lo había puesto en $109.900.
+    - El 2026-11-19 lo subí, y entre el 2026-11-19 y el 2026-11-28 volvió a $109.900 sin saber quién lo cambió. El 2026-11-28 lo volví a poner en $119.900.
+  - **Producto en Shopify:** `gid://shopify/Product/10233010487543` (handle `espejo-retrovisor-doble-camara-dvr`), variante `52225356628215`, SKU `TOV-ESPEJO-DVR`.
+    - Etiquetas: `Carro y moto`, `Dropi`, `Dropi 1077944`, `Pago contra entrega`, `Tovelya`.
+    - Publicado en Tienda online, Facebook & Instagram y TikTok.
+  - **Primera landing:** la hizo otra IA (Shopify o el Claude del navegador) el 2026-11-19, directamente en el tema en vivo `181906309367`, plantilla `product.espejo-retrovisor`. Estaba mal:
+    - Mucho texto.
+    - Fotos del proveedor con letras en inglés y chino.
+    - Videos y preguntas del cepillo.
+  - **Landing nueva (estándar):** 12 fotos hechas con Codex desde la foto real (`herramientas/prompts-espejo-dvr-2026-11-19.md`), 12 banners (`herramientas/banners-espejo-dvr.sh`) y plantilla de `herramientas/plantilla-espejo-dvr.mjs`.
+    - Respaldo en `respaldos/2026-11-19-product.espejo-retrovisor.json`.
+    - Está en la copia **`Tovelya - espejo DVR (prueba)` (`182890463479`)**, copia del tema en vivo del 2026-11-19. **Sin publicar.**
+    - Sin videos: el proveedor no mandó ninguno.
+    - La galería del producto quedó con 7 fotos nuevas. Se quitaron las del proveedor, pero los archivos siguen en Shopify.
+  - **Ojo:** otra IA escribe en el tema en vivo; el 2026-11-19 cambió `AGENTS.md` y la plantilla del espejo. Antes de publicar una copia, revisar que no se pierda nada nuevo del tema en vivo.
 - **Limpiador de vidrios con líquido (nuevo, 2026-10-29)**: producto de Dropi (ID 1918768, proveedor "Impulsa").
   - **Costo:** $6.375, precio de liquidación; antes costaba $8.500, así que puede volver a subir.
   - **Precio:** $69.900, con la fórmula de la tienda. Con $30k de envío, $15k de publicidad y $2k de otros quedan unos $16.500 por venta, poco. Conviene ofrecer packs de 2 o 3.
