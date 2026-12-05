@@ -199,6 +199,7 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
       - Se arman con `herramientas/happy-ugc-senor.sh` y `happy-ugc-muchacha.sh` (ffmpeg). Los originales y las voces quedan solo en la sesión; para rehacerlos hay que volver a subir los videos y generar las voces.
       - **Riesgos:** los videos son de otros creadores (pueden reclamar derechos) y en el del señor los labios no cuadran del todo con la voz nueva.
     - **Para más videos** se le sugirió pedirle al proveedor los videos sin subtítulos y de la versión en tarro, o grabar uno propio cuando llegue el producto.
+- **Conector de Dropi (desde 2026-12-04):** `list_products` solo muestra unos 89 productos de un proveedor (Premier); los demás no aparecen. Pero `quote_shipping` sí cotiza cualquier producto por su ID, y si tiene diseños hay que pasarle el ID de la variación (sale en la tabla de variaciones de Dropi). Las fotos y el costo hay que pedírselos a Samuel.
 - **Espejo retrovisor con doble cámara DVR (2026-11-19, landing rehecha el 2026-11-28)**: producto de Dropi (ID 1077944, proveedor "Tienda de Clicks", bodega Bogotá).
   - **Costo y precio:** costo $45.000 (Dropi sugiere $80.000). Precio **$119.900**, sacado con la fórmula de la tienda.
     - La otra IA lo había puesto en $109.900.
@@ -216,6 +217,48 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
     - Sin videos: el proveedor no mandó ninguno.
     - La galería del producto quedó con 7 fotos nuevas. Se quitaron las del proveedor, pero los archivos siguen en Shopify.
   - **Ojo:** otra IA escribe en el tema en vivo; el 2026-11-19 cambió `AGENTS.md` y la plantilla del espejo. Antes de publicar una copia, revisar que no se pierda nada nuevo del tema en vivo.
+- **Funda navideña para silla (nueva, 2026-12-05)**: producto de Dropi (ID 2279476), poliéster de 190 g, respaldo de 45 a 65 cm y asiento de 40 a 50 cm.
+  - **Costo:** $9.500 por funda, cualquier diseño.
+  - **Flete real cotizado en Dropi (2026-12-05, contra entrega, el más caro de Bogotá, Medellín y Barranquilla):** 1 funda ≈ $21.730, 4 ≈ $26.448 y 6 ≈ $29.187.
+  - **Precio pedido por Samuel:** sacar el flete y ganar el 30 %. Se calculó (costo + flete) ÷ 0,70, redondeado a …9.900:
+
+    | Pack | Precio | Ganancia aprox. antes de publicidad |
+    |---|---|---|
+    | 1 funda | $49.900 | $18.400 |
+    | 2 fundas | $69.900 | $26.900 |
+    | 4 fundas | $99.900 | $35.400 |
+    | 6 fundas | $129.900 | $43.700 |
+
+  - **Producto en Shopify:** `gid://shopify/Product/10263858577655` (handle `funda-navidena-para-silla`), plantilla `product.funda-navidena`.
+    - Tipo `Hogar`. Etiquetas: `Hogar`, `Navidad`, `Dropi`, `Dropi 2279476`, `Pago contra entrega`, `Tovelya`.
+    - Publicado en Tienda online, FB&IG y TikTok.
+    - 48 variantes: opción **Diseño** (12) × **Cantidad** (1, 2, 4 y 6). SKU `TOV-FUNDA-<DISEÑO>-<n>`. Cada variante lleva la foto de su diseño.
+  - **Variaciones de Dropi para despachar** (Shopify → Dropi):
+
+    | Diseño en Shopify | ID de variación en Dropi |
+    |---|---|
+    | Chimenea | 2385649 |
+    | Subiendo escaleras | 2550859 (stock bajo: 41) |
+    | Papá y Mamá Noel | 2385655 |
+    | Klaus regalo | 2512902 (stock 131) |
+    | Reno, copo y galleta | 2476953 |
+    | Merry Christmas | 2385652 |
+    | Ángel | 2385656 |
+    | Pesebre | 2385651 |
+    | Bienvenido | 2385650 |
+    | Bambi bufanda roja | 2385653 |
+    | Copo de nieve | 2385654 |
+    | Papá Noel tierno | 2477634 |
+
+  - **Fotos:**
+    - Las 12 del proveedor (una por diseño) van como foto de variante: `tovelya-funda-diseno-*`.
+    - 7 hechas con Codex desde la foto real: `tovelya-funda-{comedor,familia,antes-despues,poner,elastico,negocio,variedad}`. Prompts en `/home/user/trabajo/funda/preparar-codex.sh`; esa carpeta no está en git.
+    - 12 banners con `herramientas/banners-funda-navidena.sh`.
+  - **Landing:** tema **`Tovelya - funda navideña (prueba)` (`183460331767`)**, copia del tema en vivo del 2026-12-05. **Sin publicar.**
+    - Plantilla hecha con `herramientas/plantilla-funda-navidena.mjs`.
+    - **Sección nueva `tovelya-selector-funda`** (copia en `herramientas/seccion-tovelya-selector-funda.liquid`): cuadrícula de diseños con foto y botones de pack con precio y precio por unidad. Cambia `?variant=` y su botón abre EasySell.
+    - Todos los botones de la página bajan al selector (`#disenos`).
+    - Probado el 2026-12-05: al escoger Pesebre + 4 fundas la URL quedó con la variante `52359619936503` y el formulario abrió. No alcancé a ver el total dentro del formulario porque Cloudflare bloqueó el navegador automático.
 - **Limpiador de vidrios con líquido (nuevo, 2026-10-29)**: producto de Dropi (ID 1918768, proveedor "Impulsa").
   - **Costo:** $6.375, precio de liquidación; antes costaba $8.500, así que puede volver a subir.
   - **Precio:** $69.900, con la fórmula de la tienda. Con $30k de envío, $15k de publicidad y $2k de otros quedan unos $16.500 por venta, poco. Conviene ofrecer packs de 2 o 3.

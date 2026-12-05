@@ -1,0 +1,126 @@
+{%- comment -%}
+  Selector de diseño + cantidad para productos con 2 opciones (ej. funda navideña: Diseño × Cantidad).
+  Muestra los diseños en cuadrícula con su foto y los packs con su precio. Igual que tovelya-selector-color,
+  solo cambia ?variant= en la URL: EasySell toma esa variante al abrir el formulario.
+{%- endcomment -%}
+{%- if product and product.options.size == 2 -%}
+{%- assign actual = product.selected_or_first_available_variant -%}
+{%- assign op1 = product.options_with_values[0] -%}
+{%- assign op2 = product.options_with_values[1] -%}
+{%- style -%}
+#shopify-section-{{ section.id }} .tov-sel{ padding: 28px 16px 32px; background: {{ section.settings.color_fondo }}; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; color: #10243F; }
+#shopify-section-{{ section.id }} .tov-sel *{ box-sizing: border-box; }
+#shopify-section-{{ section.id }} .tov-sel__c{ width: min(100%, 640px); margin: 0 auto; }
+#shopify-section-{{ section.id }} .tov-sel__h{ margin: 0 0 4px; font-size: 24px; font-weight: 800; text-align: center; letter-spacing: -.01em; }
+#shopify-section-{{ section.id }} .tov-sel__p{ margin: 0 0 16px; font-size: 15px; text-align: center; color: #52637A; }
+#shopify-section-{{ section.id }} .tov-sel__p strong{ color: #10243F; }
+#shopify-section-{{ section.id }} .tov-sel__grid{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+#shopify-section-{{ section.id }} .tov-sel__d{ display: flex; flex-direction: column; padding: 0; overflow: hidden; background: #fff; border: 2px solid #D9E3EA; border-radius: 14px; cursor: pointer; font: 700 12.5px/1.2 "Manrope", system-ui, sans-serif; color: #10243F; text-align: center; transition: border-color .2s, box-shadow .2s; }
+#shopify-section-{{ section.id }} .tov-sel__d img{ display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+#shopify-section-{{ section.id }} .tov-sel__d span{ display: block; padding: 7px 4px 8px; }
+#shopify-section-{{ section.id }} .tov-sel__d[aria-checked="true"]{ border-color: #FF9F1C; box-shadow: 0 0 0 3px rgba(255,159,28,.22); }
+#shopify-section-{{ section.id }} .tov-sel__q{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 8px; }
+#shopify-section-{{ section.id }} .tov-sel__b{ position: relative; padding: 12px 10px; background: #fff; border: 2px solid #D9E3EA; border-radius: 14px; cursor: pointer; text-align: center; font-family: inherit; color: #10243F; }
+#shopify-section-{{ section.id }} .tov-sel__b b{ display: block; font-size: 16px; font-weight: 800; }
+#shopify-section-{{ section.id }} .tov-sel__b em{ display: block; margin-top: 2px; font-style: normal; font-size: 18px; font-weight: 800; color: #0A7A6E; }
+#shopify-section-{{ section.id }} .tov-sel__b small{ display: block; margin-top: 2px; font-size: 12px; color: #52637A; }
+#shopify-section-{{ section.id }} .tov-sel__b i{ position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 2px 10px; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: #0A7A6E; border-radius: 99px; white-space: nowrap; }
+#shopify-section-{{ section.id }} .tov-sel__b[aria-checked="true"]{ background: #FFF8EF; border-color: #FF9F1C; box-shadow: 0 0 0 3px rgba(255,159,28,.16); }
+#shopify-section-{{ section.id }} .tov-sel__t{ margin: 22px 0 10px; font-size: 18px; font-weight: 800; text-align: center; }
+#shopify-section-{{ section.id }} .tov-sel__res{ margin-top: 16px; padding: 14px; background: #fff; border: 1px solid #D9E3EA; border-radius: 14px; text-align: center; font-size: 15px; }
+#shopify-section-{{ section.id }} .tov-sel__res strong{ font-size: 20px; }
+#shopify-section-{{ section.id }} .tov-sel__cta{ display: block; width: 100%; margin-top: 12px; padding: 16px; color: #0F223B; background: linear-gradient(135deg, #FFB547, #FF8A1F); border: 0; border-radius: 999px; font: 800 17px/1.2 "Manrope", system-ui, sans-serif; cursor: pointer; box-shadow: 0 14px 30px -14px rgba(255,138,31,.8); }
+#shopify-section-{{ section.id }} .tov-sel__nota{ margin: 8px 0 0; font-size: 12.5px; text-align: center; color: #52637A; }
+#shopify-section-{{ section.id }} button:focus-visible{ outline: 3px solid #2E6FD9; outline-offset: 2px; }
+@media (min-width: 750px){ #shopify-section-{{ section.id }} .tov-sel__grid{ grid-template-columns: repeat(4, minmax(0,1fr)); } #shopify-section-{{ section.id }} .tov-sel__q{ grid-template-columns: repeat(4, minmax(0,1fr)); } }
+{%- endstyle -%}
+
+<section class="tov-sel" id="{{ section.settings.ancla }}" aria-labelledby="tov-sel-h-{{ section.id }}">
+  <div class="tov-sel__c">
+    <h2 class="tov-sel__h" id="tov-sel-h-{{ section.id }}">{{ section.settings.titulo }}</h2>
+    <p class="tov-sel__p">{{ op1.name }}: <strong data-sel-d>{{ actual.option1 }}</strong></p>
+    <div class="tov-sel__grid" role="radiogroup" aria-label="{{ op1.name }}">
+      {%- for valor in op1.values -%}
+        {%- assign v1 = product.variants | where: 'option1', valor | first -%}
+        <button type="button" class="tov-sel__d" role="radio" data-d="{{ valor | escape }}" aria-checked="{% if valor == actual.option1 %}true{% else %}false{% endif %}">
+          {%- if v1.featured_image -%}{{ v1.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: valor, widths: '200,300' }}{%- endif -%}
+          <span>{{ valor }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <p class="tov-sel__t">{{ section.settings.titulo_cantidad }}</p>
+    <div class="tov-sel__q" role="radiogroup" aria-label="{{ op2.name }}">
+      {%- for valor in op2.values -%}
+        {%- assign v2 = product.variants | where: 'option2', valor | first -%}
+        {%- assign n = valor | split: ' ' | first | plus: 0 -%}
+        {%- if n < 1 -%}{%- assign n = 1 -%}{%- endif -%}
+        <button type="button" class="tov-sel__b" role="radio" data-q="{{ valor | escape }}" aria-checked="{% if valor == actual.option2 %}true{% else %}false{% endif %}">
+          {%- if forloop.index == 3 and section.settings.etiqueta_3 != blank -%}<i>{{ section.settings.etiqueta_3 }}</i>{%- endif -%}
+          {%- if forloop.last and section.settings.etiqueta_ultimo != blank -%}<i>{{ section.settings.etiqueta_ultimo }}</i>{%- endif -%}
+          <b>{{ valor }}</b>
+          <em>{{ v2.price | money_without_trailing_zeros }}</em>
+          {%- if n > 1 -%}<small>{{ v2.price | divided_by: n | money_without_trailing_zeros }} c/u</small>{%- else -%}<small>Envío gratis</small>{%- endif -%}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="tov-sel__res" aria-live="polite">Tu pedido: <span data-sel-titulo>{{ actual.title }}</span><br><strong data-sel-precio>{{ actual.price | money_without_trailing_zeros }}</strong> · pagas al recibir</div>
+    <button type="button" class="tov-sel__cta" data-sel-pedir>{{ section.settings.texto_boton }}</button>
+    <p class="tov-sel__nota">{{ section.settings.nota }}</p>
+  </div>
+  <script type="application/json" data-sel-variantes>
+    [{%- for v in product.variants -%}{"id":{{ v.id }},"d":{{ v.option1 | json }},"q":{{ v.option2 | json }},"t":{{ v.title | json }},"p":{{ v.price | money_without_trailing_zeros | json }},"ok":{{ v.available }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+  </script>
+</section>
+
+<script>
+  (function(){
+    var root = document.querySelector('#shopify-section-{{ section.id }}');
+    if (!root || root.dataset.selReady) return;
+    root.dataset.selReady = '1';
+    var vs = JSON.parse(root.querySelector('[data-sel-variantes]').textContent);
+    var estado = { d: {{ actual.option1 | json }}, q: {{ actual.option2 | json }} };
+    function aplicar(){
+      var v = vs.find(function(x){ return x.d === estado.d && x.q === estado.q; });
+      if (!v) return;
+      root.querySelectorAll('[data-d]').forEach(function(b){ b.setAttribute('aria-checked', b.dataset.d === estado.d ? 'true' : 'false'); });
+      root.querySelectorAll('[data-q]').forEach(function(b){ b.setAttribute('aria-checked', b.dataset.q === estado.q ? 'true' : 'false'); });
+      root.querySelector('[data-sel-d]').textContent = v.d;
+      root.querySelector('[data-sel-titulo]').textContent = v.t;
+      root.querySelector('[data-sel-precio]').textContent = v.p;
+      var url = new URL(window.location.href);
+      url.searchParams.set('variant', v.id);
+      window.history.replaceState(null, '', url.toString());
+    }
+    root.addEventListener('click', function(e){
+      var d = e.target.closest('[data-d]'), q = e.target.closest('[data-q]');
+      if (d) { estado.d = d.dataset.d; aplicar(); }
+      if (q) { estado.q = q.dataset.q; aplicar(); }
+      if (e.target.closest('[data-sel-pedir]')) {
+        if (typeof window.openTysloForm === 'function') { window.openTysloForm(); return; }
+        var p = document.getElementById('pedido'); if (p) p.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+    aplicar();
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Selector de diseño",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Escoge tu diseño" },
+    { "type": "text", "id": "titulo_cantidad", "label": "Título de cantidad", "default": "¿Cuántas sillas tienes?" },
+    { "type": "text", "id": "etiqueta_3", "label": "Etiqueta del pack 3", "default": "Más pedido" },
+    { "type": "text", "id": "etiqueta_ultimo", "label": "Etiqueta del último pack", "default": "Mejor precio" },
+    { "type": "text", "id": "texto_boton", "label": "Texto del botón", "default": "Pedir y pagar al recibir" },
+    { "type": "text", "id": "nota", "label": "Nota bajo el botón", "default": "¿Quieres diseños diferentes en el mismo pedido? Escríbelo en el formulario y te confirmamos por WhatsApp." },
+    { "type": "text", "id": "ancla", "label": "Ancla", "default": "disenos" },
+    { "type": "color", "id": "color_fondo", "label": "Fondo", "default": "#F5F9F8" }
+  ],
+  "presets": [{ "name": "Selector de diseño" }]
+}
+{% endschema %}
