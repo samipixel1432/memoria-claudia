@@ -326,3 +326,14 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
 3. El peluche y el traje impermeable no están en ninguna categoría.
 4. Precio del peluche: $99.900 (el mercado está entre $55.000 y $69.900).
 5. Confirmar con Premier el stock y el costo del TPMS (ref 1633) y del compresor (ref 1581).
+
+## Almohada ortopédica cervical (videos, 2026-12-05)
+- **Producto:** `/products/almohada-ortopedica-cervical`, `gid://shopify/Product/10169175212279`, variante `51434050289911`, $119.900, plantilla `product.almohada-cervical`. La landing es la vieja con texto, del 2026-10-28.
+- **Videos (2026-12-05):** Samuel mandó 5 videos de influencers (y dijo que manda 3 más).
+  - Se recortaron 5 tramos limpios, sin audio, en 360×640, con `clip-vertical.sh`: `tovelya-almohada-video-{nueva,forma,boca-arriba,de-lado,hombro}.mp4`.
+  - Se dejaron por fuera los dibujos de columna, las radiografías y los pantallazos de reseñas.
+  - Van en la fila de videos (`encasa` con `reproducir_todos`), después de la confianza.
+- **Plantilla:** `herramientas/plantilla-almohada-cervical.mjs`. Respaldo en `respaldos/2026-12-05-product.almohada-cervical.json`.
+  - Se quitaron las secciones ocultas que eran restos del cepillo (packs y preguntas).
+  - Está en el tema **`183460331767`** (el mismo de la funda). **Sin publicar.**
+- **Ojo:** en los videos la almohada es gris o blanca, y la de las fotos de la tienda es blanca con los lados negros. La forma es la misma.
