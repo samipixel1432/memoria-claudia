@@ -344,3 +344,10 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
   - Prompts en `herramientas/prompts-almohada-cervical-2026-12-06.md`. Plantilla en `herramientas/plantilla-almohada-cervical.mjs`. Respaldo en `respaldos/2026-12-06-product.almohada-cervical.json`.
   - Las 6 fotos nuevas también se agregaron a la galería del producto.
   - Revisada en celular. Está en el tema `183460331767`, **sin publicar**.
+- **Fotos rehechas (2026-12-06), por pedido de Samuel:**
+  1. En las primeras fotos la almohada salía parada o girada.
+  2. Samuel mandó la foto real: **parte de arriba gris oscuro con un botón hundido en el centro y costados de malla crema** (como en los videos). La blanca con negro no es la que llega.
+  3. Se rehicieron las 8 fotos con esa referencia y con un cuadro de los videos como guía de cómo se usa: la almohada **acostada plana** y la cabeza encima.
+  4. Se rehicieron los banners. Los archivos se reemplazaron en Shopify con el mismo nombre (`fileUpdate originalSource`).
+  5. Se quitaron de la galería del producto las fotos viejas blancas con negro (`tovelya-almohada-cuello-01/02`); los archivos siguen en Shopify. Se agregó `tovelya-almohada-caja`.
+  - Prompts en `herramientas/prompts-almohada-cervical-gris-2026-12-06.txt`.

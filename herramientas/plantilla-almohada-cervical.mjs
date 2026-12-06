@@ -33,7 +33,7 @@ const t = {
       settings: {
         carrusel: true, etiqueta_carrusel: 'Fotos de la almohada cervical',
         imagen: img('tovelya-almohada-lado.jpg'), miniatura_1: img('tovelya-almohada-arriba.jpg'), miniatura_2: img('tovelya-almohada-catalogo.jpg'),
-        miniatura_3: img('tovelya-almohada-mano.jpg'), miniatura_4: img('tovelya-almohada-pareja.jpg'), miniatura_5: img('tovelya-almohada-manana.jpg'), miniatura_6: img('tovelya-almohada-cuello-02.jpg'),
+        miniatura_3: img('tovelya-almohada-mano.jpg'), miniatura_4: img('tovelya-almohada-pareja.jpg'), miniatura_5: img('tovelya-almohada-manana.jpg'), miniatura_6: img('tovelya-almohada-caja.jpg'),
         eyebrow: 'Almohada cervical · Espuma viscoelástica', titulo: 'Duerme con el cuello <em>bien apoyado</em>', mostrar_valoracion: false,
         etiqueta_ahorro: '', etiqueta_confianza: 'Pagas al recibir',
         entradilla: 'La cabeza va en el centro y el cuello sobre la curva. Dos alturas para escoger.',
