@@ -337,3 +337,10 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
   - Se quitaron las secciones ocultas que eran restos del cepillo (packs y preguntas).
   - Está en el tema **`183460331767`** (el mismo de la funda). **Sin publicar.**
 - **Ojo:** en los videos la almohada es gris o blanca, y la de las fotos de la tienda es blanca con los lados negros. La forma es la misma.
+- **Landing completada (2026-12-06), a pedido de Samuel ("completarla"):** ahora tiene el estándar completo.
+  - Arriba, 7 fotos deslizables: 6 hechas con Codex desde la foto real (`tovelya-almohada-{lado,arriba,catalogo,mano,pareja,manana}`) y la original `cuello-02`.
+  - Después vienen la confianza, la fila de 5 videos y 10 banners (`herramientas/banners-almohada-cervical.sh`) con un botón cada 2.
+  - Al final: formulario, cierre y barra. Se quitaron todas las secciones de texto largo.
+  - Prompts en `herramientas/prompts-almohada-cervical-2026-12-06.md`. Plantilla en `herramientas/plantilla-almohada-cervical.mjs`. Respaldo en `respaldos/2026-12-06-product.almohada-cervical.json`.
+  - Las 6 fotos nuevas también se agregaron a la galería del producto.
+  - Revisada en celular. Está en el tema `183460331767`, **sin publicar**.

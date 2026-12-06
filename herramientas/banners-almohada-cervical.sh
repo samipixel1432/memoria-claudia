@@ -11,7 +11,7 @@ bash $H/banner.sh "$g/mano.png"   "$o/tovelya-almohada-b4-espuma.jpg" "Espuma vi
 bash $H/banner-lista.sh "$C/ancho-catalogo.jpg" "$o/tovelya-almohada-b5-tiene.jpg" "Lo que tiene" "Pensada para" "tu cuello" \
   "Forma de mariposa" "Dos alturas: 8 y 12 cm" "Medidas: 62 × 37 cm" "Funda suave con malla"
 bash $H/banner-pasos.sh "$o/tovelya-almohada-b6-pasos.jpg" "Cómo se usa" "Lista en" "3 pasos" \
-  "$g/caja.png" "Sácala y deja que se airee" "Unas horas fuera del empaque." \
+  "$g/caja.png" "Sácala del empaque" "Déjala airear unas horas." \
   "$g/mano.png" "Escoge la altura" "El lado de 8 o el de 12 cm." \
   "$g/lado.png" "Acomoda el cuello" "La cabeza en el centro."
 bash $H/banner.sh "$g/pareja.png" "$o/tovelya-almohada-b7-pareja.jpg" "Para tu cama"   "Cómoda de lado"  "y boca arriba"   "Una para cada uno." 40
