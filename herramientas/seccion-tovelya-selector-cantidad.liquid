@@ -1,0 +1,82 @@
+{%- comment -%}
+  Selector de cantidad (packs) para productos con UNA opción de variantes (ej. tablero LED: 1, 2 o 3).
+  Muestra un botón por pack con precio total y precio por unidad. Cambia ?variant= en la URL (EasySell la toma)
+  y su botón abre el formulario de pago contra entrega.
+{%- endcomment -%}
+{%- if product and product.variants.size > 1 -%}
+{%- assign actual = product.selected_or_first_available_variant -%}
+{%- style -%}
+#shopify-section-{{ section.id }} .tov-q{ padding: 28px 16px 32px; background: {{ section.settings.color_fondo }}; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; color: #10243F; }
+#shopify-section-{{ section.id }} .tov-q *{ box-sizing: border-box; }
+#shopify-section-{{ section.id }} .tov-q__c{ width: min(100%, 560px); margin: 0 auto; }
+#shopify-section-{{ section.id }} .tov-q__h{ margin: 0 0 16px; font-size: 22px; font-weight: 800; text-align: center; }
+#shopify-section-{{ section.id }} .tov-q__opts{ display: grid; gap: 12px; }
+#shopify-section-{{ section.id }} .tov-q__b{ position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 14px 16px; background: #fff; border: 2px solid #D9E3EA; border-radius: 16px; cursor: pointer; font-family: inherit; color: #10243F; text-align: left; }
+#shopify-section-{{ section.id }} .tov-q__b b{ display: block; font-size: 17px; font-weight: 800; }
+#shopify-section-{{ section.id }} .tov-q__b small{ display: block; margin-top: 2px; font-size: 13px; color: #52637A; }
+#shopify-section-{{ section.id }} .tov-q__b em{ font-style: normal; font-size: 20px; font-weight: 800; color: #0A7A6E; white-space: nowrap; }
+#shopify-section-{{ section.id }} .tov-q__b i{ position: absolute; top: -10px; left: 16px; padding: 2px 10px; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: #0A7A6E; border-radius: 99px; }
+#shopify-section-{{ section.id }} .tov-q__b[aria-checked="true"]{ background: #FFF8EF; border-color: #FF9F1C; box-shadow: 0 0 0 3px rgba(255,159,28,.16); }
+#shopify-section-{{ section.id }} .tov-q__cta{ display: block; width: 100%; margin-top: 16px; padding: 16px; color: #0F223B; background: linear-gradient(135deg, #FFB547, #FF8A1F); border: 0; border-radius: 999px; font: 800 17px/1.2 "Manrope", system-ui, sans-serif; cursor: pointer; box-shadow: 0 14px 30px -14px rgba(255,138,31,.8); }
+#shopify-section-{{ section.id }} .tov-q__nota{ margin: 8px 0 0; font-size: 12.5px; text-align: center; color: #52637A; }
+#shopify-section-{{ section.id }} button:focus-visible{ outline: 3px solid #2E6FD9; outline-offset: 2px; }
+{%- endstyle -%}
+
+<section class="tov-q" id="{{ section.settings.ancla }}" aria-labelledby="tov-q-h-{{ section.id }}">
+  <div class="tov-q__c">
+    <h2 class="tov-q__h" id="tov-q-h-{{ section.id }}">{{ section.settings.titulo }}</h2>
+    <div class="tov-q__opts" role="radiogroup" aria-labelledby="tov-q-h-{{ section.id }}">
+      {%- for v in product.variants -%}
+        {%- assign n = v.title | split: ' ' | first | plus: 0 -%}
+        {%- if n < 1 -%}{%- assign n = 1 -%}{%- endif -%}
+        <button type="button" class="tov-q__b" role="radio" data-v="{{ v.id }}" aria-checked="{% if v.id == actual.id %}true{% else %}false{% endif %}">
+          {%- if forloop.index == 2 and section.settings.etiqueta_2 != blank -%}<i>{{ section.settings.etiqueta_2 }}</i>{%- endif -%}
+          {%- if forloop.last and forloop.length > 2 and section.settings.etiqueta_ultimo != blank -%}<i>{{ section.settings.etiqueta_ultimo }}</i>{%- endif -%}
+          <span><b>{{ v.title }}</b>{%- if n > 1 -%}<small>{{ v.price | divided_by: n | divided_by: 100 | times: 100 | money_without_trailing_zeros }} cada uno</small>{%- else -%}<small>Envío gratis</small>{%- endif -%}</span>
+          <em>{{ v.price | money_without_trailing_zeros }}</em>
+        </button>
+      {%- endfor -%}
+    </div>
+    <button type="button" class="tov-q__cta" data-q-pedir>{{ section.settings.texto_boton }}</button>
+    <p class="tov-q__nota">{{ section.settings.nota }}</p>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var root = document.querySelector('#shopify-section-{{ section.id }}');
+    if (!root || root.dataset.qReady) return;
+    root.dataset.qReady = '1';
+    root.addEventListener('click', function(e){
+      var b = e.target.closest('[data-v]');
+      if (b) {
+        root.querySelectorAll('[data-v]').forEach(function(o){ o.setAttribute('aria-checked', o === b ? 'true' : 'false'); });
+        var url = new URL(window.location.href);
+        url.searchParams.set('variant', b.dataset.v);
+        window.history.replaceState(null, '', url.toString());
+      }
+      if (e.target.closest('[data-q-pedir]')) {
+        if (typeof window.openTysloForm === 'function') { window.openTysloForm(); return; }
+        var p = document.getElementById('pedido'); if (p) p.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Selector de cantidad",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "¿Cuántos quieres?" },
+    { "type": "text", "id": "etiqueta_2", "label": "Etiqueta del pack 2", "default": "Más pedido" },
+    { "type": "text", "id": "etiqueta_ultimo", "label": "Etiqueta del último pack", "default": "Mejor precio" },
+    { "type": "text", "id": "texto_boton", "label": "Texto del botón", "default": "Pedir y pagar al recibir" },
+    { "type": "text", "id": "nota", "label": "Nota bajo el botón", "default": "No pagas nada ahora · Te confirmamos por WhatsApp" },
+    { "type": "text", "id": "ancla", "label": "Ancla", "default": "cantidad" },
+    { "type": "color", "id": "color_fondo", "label": "Fondo", "default": "#F5F9F8" }
+  ],
+  "presets": [{ "name": "Selector de cantidad" }]
+}
+{% endschema %}

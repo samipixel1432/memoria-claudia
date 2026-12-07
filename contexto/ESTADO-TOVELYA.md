@@ -351,3 +351,28 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
   4. Se rehicieron los banners. Los archivos se reemplazaron en Shopify con el mismo nombre (`fileUpdate originalSource`).
   5. Se quitaron de la galería del producto las fotos viejas blancas con negro (`tovelya-almohada-cuello-01/02`); los archivos siguen en Shopify. Se agregó `tovelya-almohada-caja`.
   - Prompts en `herramientas/prompts-almohada-cervical-gris-2026-12-06.txt`.
+
+## Tablero mágico LED para dibujar (nuevo, 2026-12-07)
+- **Dropi:** ID 2239277, proveedor Tienda Oshop, bodega Bogotá, stock 620.
+  - Costo $15.900 (Dropi sugiere $29.900).
+  - Acrílico de 20 × 30 cm con base LED USB, 7 marcadores y paño.
+- **Flete real (contra entrega, el más caro, Barranquilla):** 1 = $21.730, 2 = $23.159 y 3 = $25.079.
+- **Precios:** Samuel pidió ganar más en los packs, porque vendió 6 fundas y solo le quedaron unos $20.000, pero sin dejar de ser económicos:
+
+  | Pack | Precio | Ganancia aprox. antes de publicidad |
+  |---|---|---|
+  | 1 | $59.900 | $22.300 |
+  | 2 | $89.900 | $34.900 |
+  | 3 | $119.900 | $47.100 |
+
+- **Producto en Shopify:** `gid://shopify/Product/10270019518711` (handle `tablero-magico-led-para-dibujar`), plantilla `product.tablero-led`.
+  - Opción "Cantidad". Variantes: 1 → `52392235565303`, 2 → `52392235598071`, 3 → `52392235630839`. SKU `TOV-TABLERO-LED-<n>`.
+  - Tipo `Entretenimiento`. Publicado en los 3 canales.
+- **Fotos:** 8 hechas con Codex a partir de las fotos de Dropi (`herramientas/prompts-tablero-led-2026-12-07.md`). 10 banners con `herramientas/banners-tablero-led.sh`.
+- **Plantilla:** `herramientas/plantilla-tablero-led.mjs`. Respaldo en `respaldos/2026-12-07-product.tablero-led.json`.
+- **Sección nueva `tovelya-selector-cantidad`** (`herramientas/seccion-tovelya-selector-cantidad.liquid`), para productos con una sola opción de packs:
+  - Muestra botones con el precio total y el precio por unidad (redondeado a 100).
+  - Cambia `?variant=` para EasySell.
+  - Los botones de la página bajan a `#cantidad`.
+- **Dónde está:** tema `183460331767` (el de la funda y la almohada), **sin publicar**.
+- **Pendiente:** Samuel no ha respondido si sube los packs de las fundas a $74.900 / $109.900 / $139.900. No se cambiaron.
