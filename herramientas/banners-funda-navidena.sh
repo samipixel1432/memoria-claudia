@@ -37,7 +37,7 @@ bash $H/banner.sh "$(g elastico)" "$o/tovelya-funda-b6-elastico.jpg" "Ajuste fir
 bash $H/banner-lista.sh "$C/ancho-familia.jpg" "$o/tovelya-funda-b7-medidas.jpg" "Medidas" "Le queda a casi" "todas las sillas" \
   "Respaldo de 45 a 65 cm de alto" "Asiento de 40 a 50 cm" "Cubre respaldo y asiento" "Tela poliéster de 190 g"
 bash $H/banner-lista.sh "$C/ancho-comedor.jpg" "$o/tovelya-funda-b8-packs.jpg" "Packs" "Entre más sillas," "más ahorras" \
-  "1 funda: \$49.900" "2 fundas: \$69.900" "4 fundas: \$99.900" "6 fundas: \$129.900"
+  "1 funda: \$49.900" "2 fundas: \$74.900" "4 fundas: \$109.900" "6 fundas: \$139.900"
 bash $H/banner.sh "$(g negocio)"  "$o/tovelya-funda-b9-negocio.jpg"  "Negocios y eventos"  "Restaurantes"       "y eventos"          "Todas tus sillas iguales y de fiesta." 50
 bash $H/banner.sh "$(g variedad)" "$o/tovelya-funda-b10-detalle.jpg" "Un detalle que se nota" "Hasta la silla"  "dice Feliz Navidad" "Tus invitados lo van a notar." 50
 bash $H/banner.sh "$C/pesebre-cuadro.jpg" "$o/tovelya-funda-b11-pesebre.jpg" "Diseños con fe"  "El pesebre"         "en tu mesa"         "Con el Niño Dios, la Virgen y San José." 0

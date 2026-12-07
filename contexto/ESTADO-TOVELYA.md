@@ -381,3 +381,6 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
   - en la nota del selector y en el cierre.
   - El texto completo es "Pide hasta el 18 de diciembre y te llega antes del 24": se dejó un plazo para que la promesa se pueda cumplir, porque la entrega tarda 2 a 5 días hábiles.
   - **Después del 18 de diciembre hay que quitarlo o cambiarlo.** Respaldos con fecha 2026-12-07 en `respaldos/`.
+- **Fundas: packs más caros (2026-12-07, aprobado por Samuel):** 1 funda $49.900 (igual), 2 → **$74.900**, 4 → **$109.900**, 6 → **$139.900**. Ganancia aproximada antes de publicidad: $31.900, $45.400 y $53.700.
+  - Se cambiaron las 36 variantes en vivo, el banner `tovelya-funda-b8-packs` (mismo archivo, reemplazado) y los textos de la plantilla.
+  - El selector toma los precios de Shopify solo.
