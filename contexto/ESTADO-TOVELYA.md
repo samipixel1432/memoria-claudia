@@ -376,3 +376,8 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
   - Los botones de la página bajan a `#cantidad`.
 - **Dónde está:** tema `183460331767` (el de la funda y la almohada), **sin publicar**.
 - **Pendiente:** Samuel no ha respondido si sube los packs de las fundas a $74.900 / $109.900 / $139.900. No se cambiaron.
+- **Aviso "Llega antes del 24" (2026-12-07, lo pidió Samuel):** se puso en las landings del tablero y de la funda navideña:
+  - en la barra de arriba, en la etiqueta de la foto principal y en las garantías del inicio;
+  - en la nota del selector y en el cierre.
+  - El texto completo es "Pide hasta el 18 de diciembre y te llega antes del 24": se dejó un plazo para que la promesa se pueda cumplir, porque la entrega tarda 2 a 5 días hábiles.
+  - **Después del 18 de diciembre hay que quitarlo o cambiarlo.** Respaldos con fecha 2026-12-07 en `respaldos/`.
