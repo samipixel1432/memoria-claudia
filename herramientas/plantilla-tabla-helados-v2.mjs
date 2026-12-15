@@ -32,6 +32,11 @@ const grupo = (ids) => ({ type: 'tovelya-imagenes', blocks: Object.fromEntries(i
   settings: { color_fondo: '#F5F9F8', color_cta_texto: '#0F223B', color_nota: '#52637A' } });
 const t = {
   sections: {
+    anuncio: { type: 'tovelya-barra-anuncio', blocks: {
+      a1: { type: 'mensaje', settings: { texto: '<strong>No pagas nada ahora</strong> · Pagas cuando te llega', solo_escritorio: false } },
+      a2: { type: 'mensaje', settings: { texto: 'Envíos rápidos y confiables', solo_escritorio: false } },
+      a3: { type: 'mensaje', settings: { texto: 'Envío gratis a toda Colombia', solo_escritorio: true } },
+      a4: { type: 'mensaje', settings: { texto: 'Confirmamos tu pedido por WhatsApp', solo_escritorio: true } } }, block_order: ['a1', 'a2', 'a3', 'a4'], settings: {} },
     topbar: { type: 'tovelya-cepillo-v2-topbar', blocks: {
       t1: { type: 'mensaje', settings: { texto: '🎄 <strong>Llega antes del 24</strong> · Pide hasta el 18 de diciembre', solo_escritorio: false } },
       t2: { type: 'mensaje', settings: { texto: 'No pagas nada ahora · Pagas cuando te llega', solo_escritorio: true } },
@@ -106,6 +111,6 @@ const t = {
       f3: { type: 'enlace', settings: { texto: 'Garantía y devoluciones', enlace: '/policies/refund-policy' } } }, block_order: ['f1', 'f2', 'f3'], settings: { logo: 'shopify://shop_images/tovelya-logo-white.png' } },
     barracompra: { type: 'tovelya-cepillo-v2-barracompra', settings: { etiqueta: 'Desde · pagas al recibir', precio: P, precio_anterior: '', aria_precio_anterior: '', texto_boton: 'Elegir cuántas', variant_id: V, url_boton: '#cantidad' } }
   },
-  order: ['hero', 'cantidad', 'confianza', 'img_a', 'problema', 'solucion', 'img_b', 'demo', 'img_c', 'compara', 'img_d', 'garantia', 'img_e', 'faq', 'pedido', 'ctafinal', 'footer', 'barracompra']
+  order: ['anuncio', 'hero', 'cantidad', 'confianza', 'img_a', 'problema', 'solucion', 'img_b', 'demo', 'img_c', 'compara', 'img_d', 'garantia', 'img_e', 'faq', 'pedido', 'ctafinal', 'footer', 'barracompra']
 };
 writeFileSync(process.argv[2], JSON.stringify(t) + '\n');

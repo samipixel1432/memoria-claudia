@@ -1,0 +1,87 @@
+{%- comment -%}
+  Barra de anuncio oscura (como la del cepillo) que NO esconde el encabezado de la tienda.
+  Esconde solo la barrita blanca de anuncios del tema y se pone en su lugar, encima del menú y la canasta.
+  Samuel, 2026-12-15: le gusta esta barra pero con el encabezado normal (canasta).
+{%- endcomment -%}
+{%- style -%}
+{%- if section.settings.esconder_anuncio_tema -%}
+body:has(.tov-anuncio) [id*="header_announcements"].shopify-section-group-header-group,
+body:has(.tov-anuncio) .shopify-section-group-header-group.announcement-bar-section{ display: none !important; }
+{%- endif -%}
+#shopify-section-{{ section.id }} .tov-anuncio{ --c-fondo-1: {{ section.settings.color_fondo_1 }} !important; --c-fondo-2: {{ section.settings.color_fondo_2 }} !important; --c-texto: {{ section.settings.color_texto }} !important; --c-chip-1: {{ section.settings.color_chip_1 }} !important; --c-chip-2: {{ section.settings.color_chip_2 }} !important; --c-chip-texto: {{ section.settings.color_chip_texto }} !important; --c-punto: {{ section.settings.color_punto }} !important; --tx: {{ section.settings.tamano_texto_movil }}px !important; --ancho: {{ section.settings.ancho_contenido }}px !important; --gut: 16px !important; padding-top: {{ section.settings.padding_superior_movil }}px !important; padding-bottom: {{ section.settings.padding_inferior_movil }}px !important; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: var(--tx) !important; line-height: 1.4 !important; -webkit-font-smoothing: antialiased !important; background: linear-gradient(90deg, var(--c-fondo-1) 0%, var(--c-fondo-2) 100%) !important; color: var(--c-texto) !important; font-weight: 600 !important; letter-spacing: .01em !important; }
+#shopify-section-{{ section.id }} .tov-anuncio :where(p,a,b,em,strong,span,small){ color: inherit !important; font-family: inherit !important; }
+#shopify-section-{{ section.id }} .tov-anuncio *{ box-sizing: border-box !important; }
+#shopify-section-{{ section.id }} .tov-anuncio__in{ max-width: var(--ancho) !important; margin-inline: auto !important; padding-inline: var(--gut) !important; display: flex !important; justify-content: center !important; align-items: center !important; gap: 4px 22px !important; min-height: 28px !important; text-align: center !important; flex-wrap: wrap !important; }
+#shopify-section-{{ section.id }} .tov-anuncio__in > span{ display: inline-flex !important; align-items: center !important; gap: 8px !important; }
+#shopify-section-{{ section.id }} .tov-anuncio__in strong, #shopify-section-{{ section.id }} .tov-anuncio__in b{ display: inline-block !important; padding: 2px 9px !important; border-radius: 999px !important; background: linear-gradient(135deg, var(--c-chip-1) 0%, var(--c-chip-2) 100%) !important; color: var(--c-chip-texto) !important; font-weight: 800 !important; }
+#shopify-section-{{ section.id }} .tov-anuncio__in > span + span::before{ content: "" !important; width: 4px !important; height: 4px !important; border-radius: 50% !important; background: var(--c-punto) !important; }
+#shopify-section-{{ section.id }} .tov-anuncio__in > .tov-anuncio__opt{ display: none !important; }
+@media screen and (max-width: 749px){
+#shopify-section-{{ section.id }} .tov-anuncio__in > span:first-child + span::before{ display: none !important; }
+#shopify-section-{{ section.id }} .tov-anuncio__in{ flex-direction: column !important; }
+}
+@media screen and (min-width: 750px){
+#shopify-section-{{ section.id }} .tov-anuncio{ --tx: {{ section.settings.tamano_texto }}px !important; --gut: 32px !important; padding-top: {{ section.settings.padding_superior }}px !important; padding-bottom: {{ section.settings.padding_inferior }}px !important; }
+#shopify-section-{{ section.id }} .tov-anuncio__in > .tov-anuncio__opt{ display: inline-flex !important; }
+}
+{%- endstyle -%}
+
+<div class="tov-anuncio tov-anuncio-{{ section.id }}" role="note">
+  <div class="tov-anuncio__in">
+    {%- for block in section.blocks -%}
+      <span class="{% if block.settings.solo_escritorio %}tov-anuncio__opt{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.texto }}</span>
+    {%- endfor -%}
+  </div>
+</div>
+
+<script>
+  (function(){
+    var sec = document.getElementById('shopify-section-{{ section.id }}');
+    if (!sec || sec.dataset.init || {{ section.settings.subir_arriba | json }} !== true) return;
+    sec.dataset.init = '1';
+    var primero = document.querySelector('.shopify-section-group-header-group');
+    if (primero && primero.parentNode) primero.parentNode.insertBefore(sec, primero);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Barra de anuncio oscura",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "esconder_anuncio_tema", "label": "Esconder la barra blanca de anuncios de la tienda", "default": true },
+    { "type": "checkbox", "id": "subir_arriba", "label": "Ponerla encima del menú y la canasta", "default": true },
+    { "type": "header", "content": "Colores" },
+    { "type": "color", "id": "color_fondo_1", "label": "Fondo (inicio degradado)", "default": "#081B35" },
+    { "type": "color", "id": "color_fondo_2", "label": "Fondo (fin degradado)", "default": "#0F223B" },
+    { "type": "color", "id": "color_texto", "label": "Texto", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_chip_1", "label": "Destacado (inicio)", "default": "#FFE08A" },
+    { "type": "color", "id": "color_chip_2", "label": "Destacado (fin)", "default": "#FFC23D" },
+    { "type": "color", "id": "color_chip_texto", "label": "Destacado (texto)", "default": "#5A3D00" },
+    { "type": "color", "id": "color_punto", "label": "Separador", "default": "#5EF0D8" },
+    { "type": "header", "content": "Tipografía" },
+    { "type": "range", "id": "tamano_texto", "label": "Tamaño del texto (escritorio)", "min": 10, "max": 20, "step": 1, "default": 13, "unit": "px" },
+    { "type": "range", "id": "tamano_texto_movil", "label": "Tamaño del texto (móvil)", "min": 10, "max": 20, "step": 1, "default": 12, "unit": "px" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_superior", "label": "Padding superior (escritorio)", "min": 0, "max": 40, "step": 2, "default": 6, "unit": "px" },
+    { "type": "range", "id": "padding_inferior", "label": "Padding inferior (escritorio)", "min": 0, "max": 40, "step": 2, "default": 6, "unit": "px" },
+    { "type": "range", "id": "padding_superior_movil", "label": "Padding superior (móvil)", "min": 0, "max": 40, "step": 2, "default": 6, "unit": "px" },
+    { "type": "range", "id": "padding_inferior_movil", "label": "Padding inferior (móvil)", "min": 0, "max": 40, "step": 2, "default": 6, "unit": "px" },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "ancho_contenido", "label": "Ancho máximo del contenido", "min": 1000, "max": 1800, "step": 40, "default": 1240, "unit": "px" }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    { "type": "mensaje", "name": "Mensaje", "settings": [
+      { "type": "inline_richtext", "id": "texto", "label": "Texto", "default": "Mensaje", "info": "Lo que vaya en negrita sale en la cápsula amarilla" },
+      { "type": "checkbox", "id": "solo_escritorio", "label": "Ocultar en móvil", "default": false }
+    ] }
+  ],
+  "presets": [ { "name": "Barra de anuncio oscura", "blocks": [
+    { "type": "mensaje", "settings": { "texto": "<strong>No pagas nada ahora</strong> · Pagas cuando te llega" } },
+    { "type": "mensaje", "settings": { "texto": "Envíos rápidos y confiables" } },
+    { "type": "mensaje", "settings": { "texto": "Envío gratis a toda Colombia", "solo_escritorio": true } },
+    { "type": "mensaje", "settings": { "texto": "Confirmamos tu pedido por WhatsApp", "solo_escritorio": true } }
+  ] } ]
+}
+{% endschema %}
