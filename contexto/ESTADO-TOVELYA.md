@@ -417,4 +417,8 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
   - Los precios salen del producto (si se cambian en Shopify, la landing se actualiza sola).
   - Archivos: `herramientas/helados/generar-secciones.mjs` (genera las secciones) y `herramientas/helados/plantilla-tabla-helados.mjs` (la plantilla).
   - Subida sin pegar archivos grandes: se suben como .txt con `stagedUploadsCreate` y `themeFilesUpsert` los toma con `body {type: URL}`. Un `text` con `default: ''` hace fallar la sección sin avisar.
+  - **Fotos v2 (2026-12-15, Samuel: "pon fotos reales y más fotos"):** Samuel mandó 3 fotos del proveedor. La rosada es la nuestra; la blanca no se muestra (está agotada) y la crema con ranuras es de otra marca, no se usa.
+    - Detalle real: el marco es muy grueso y redondeado, y las espátulas tienen un mango largo que termina en un **aro alargado abierto**. Las fotos de IA v1 no lo tenían, así que se rehicieron las 8 con la foto real como guía (`herramientas/prompts-helados-v2-2026-12-15.md`) y se reemplazaron con `fileUpdate originalSource` (mismos nombres).
+    - 4 fotos nuevas: `verde`, `yogur` (yogur congelado con frutas, como la foto pequeña del proveedor), `servir` (niños comiendo) y `mesa` (mamá mostrando la tabla). Más la foto real `tovelya-helados-real.jpg`, que va de primera en la galería del producto y en el carrusel "Míralo" (8 fotos).
+    - El inicio tiene un ajuste "Encuadre vertical de la foto" (25 %) para que no corte las caras.
   - Falta que Samuel toque **Publicar** en el tema 183460331767.

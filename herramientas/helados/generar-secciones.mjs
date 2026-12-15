@@ -150,6 +150,7 @@ seccion({
   settings: [
     { type: 'image_picker', id: 'imagen', label: 'Foto principal' },
     { type: 'text', id: 'alt', label: 'Texto alternativo de la foto', default: 'Mamá e hija haciendo helado en rollitos con la tabla' },
+    { type: 'range', id: 'posicion_foto', label: 'Encuadre vertical de la foto', min: 0, max: 100, step: 5, unit: '%', default: 25, info: '0 = arriba, 100 = abajo' },
     { type: 'text', id: 'chip', label: 'Etiqueta sobre la foto', default: 'Pagas al recibir' },
     { type: 'text', id: 'eyebrow', label: 'Etiqueta', default: 'Tabla para hacer helados' },
     { type: 'inline_richtext', id: 'titulo', label: 'Título', default: 'Helado en rollitos, hecho en casa <em>en minutos</em>', info: 'Lo que vaya en cursiva sale en rosado' },
@@ -161,7 +162,7 @@ seccion({
   ],
   css: (R) => `  ${R} .th-hero__grid{ display: grid !important; gap: 16px !important; }
   ${R} .th-hero__media{ position: relative !important; border-radius: 18px !important; overflow: hidden !important; aspect-ratio: 4/3 !important; background: var(--c-acento-suave) !important; }
-  ${R} .th-hero__media img{ width: 100% !important; height: 100% !important; object-fit: cover !important; }
+  ${R} .th-hero__media img{ width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% {{ section.settings.posicion_foto }}% !important; }
   ${R} .th-hero__ph{ width: 100% !important; height: 100% !important; border: 2px dashed var(--c-linea) !important; border-radius: 18px !important; }
   ${R} .th-hero__chip{ position: absolute !important; left: 12px !important; top: 12px !important; padding: 6px 12px !important; border-radius: 999px !important; background: #FFFFFF !important; color: var(--c-texto) !important; font-weight: 800 !important; font-size: 13px !important; box-shadow: 0 4px 14px rgba(0,0,0,.1) !important; }
   ${R} .th-hero__sub{ margin-top: 8px !important; }

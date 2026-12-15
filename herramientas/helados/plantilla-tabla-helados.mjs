@@ -1,4 +1,4 @@
-// Plantilla product.tabla-helados (2026-12-15): landing de prueba de la tabla para hacer helados, armada con las
+// Plantilla product.tabla-helados (2026-12-15; fotos v2 con la foto real del proveedor): landing de prueba de la tabla para hacer helados, armada con las
 // secciones tovelya-helados-*. Uso: node plantilla-tabla-helados.mjs <salida.json>
 import { writeFileSync } from 'node:fs';
 const img = (f) => `shopify://shop_images/tovelya-helados-${f}.jpg`;
@@ -20,10 +20,14 @@ const t = {
       b3: { type: 'beneficio', settings: { icono: 'familia', titulo: 'Un plan de tarde con los niños', texto: 'Ellos raspan y enrollan con sus espátulas. Se divierten y se lo comen.' } },
       b4: { type: 'beneficio', settings: { icono: 'copo', titulo: 'Sin cables ni pilas', texto: 'No es eléctrica: la dejas en el congelador y queda lista para usar.' } } }, block_order: ['b1', 'b2', 'b3', 'b4'], settings: {} },
     demo: { type: 'tovelya-helados-demo', blocks: {
-      d1: { type: 'foto', settings: { imagen: img('rollos'), alt: 'Vaso con rollitos de helado de fresa y vainilla', texto: 'Rollitos de fresa y vainilla' } },
-      d2: { type: 'foto', settings: { imagen: img('sabores'), alt: 'Tres sabores de helado en rollitos con frutas', texto: 'Fresa, chocolate y mango' } },
-      d3: { type: 'foto', settings: { imagen: img('hermanos'), alt: 'Dos hermanos haciendo helado juntos', texto: 'Los niños los hacen solos' } },
-      d4: { type: 'foto', settings: { imagen: img('kit'), alt: 'La tabla con sus dos espátulas', texto: 'Tabla + 2 espátulas' } } }, block_order: ['d1', 'd2', 'd3', 'd4'], settings: {} },
+      d1: { type: 'foto', settings: { imagen: img('real'), alt: 'La tabla rosada con sus 2 espátulas, foto real del producto', texto: 'Foto real: tabla + 2 espátulas' } },
+      d2: { type: 'foto', settings: { imagen: img('rollos'), alt: 'Vaso con rollitos de helado de fresa y vainilla', texto: 'Rollitos de fresa y vainilla' } },
+      d3: { type: 'foto', settings: { imagen: img('sabores'), alt: 'Tres sabores de helado en rollitos con frutas', texto: 'Fresa, chocolate y mango' } },
+      d4: { type: 'foto', settings: { imagen: img('hermanos'), alt: 'Dos hermanos haciendo helado juntos', texto: 'Los niños los hacen solos' } },
+      d5: { type: 'foto', settings: { imagen: img('servir'), alt: 'Niños comiendo sus rollitos de helado', texto: 'Y después, a comérselos' } },
+      d6: { type: 'foto', settings: { imagen: img('yogur'), alt: 'Yogur congelado con frutas hecho en la tabla', texto: 'También: yogur congelado con frutas' } },
+      d7: { type: 'foto', settings: { imagen: img('mesa'), alt: 'Mamá mostrando la tabla', texto: 'Se guarda en el congelador' } },
+      d8: { type: 'foto', settings: { imagen: img('verde'), alt: 'La tabla en color verde', texto: 'Viene en rosado o verde' } } }, block_order: ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8'], settings: {} },
     compara: { type: 'tovelya-helados-compara', blocks: {
       c1: { type: 'fila', settings: { etiqueta: 'Qué lleva', nuestra: 'Lo que tú le pongas', otra: 'Lo que traiga' } },
       c2: { type: 'fila', settings: { etiqueta: 'Cuánto pagas', nuestra: 'Una sola vez, y la usas todo el año', otra: 'Cada vez que se antoja' } },
