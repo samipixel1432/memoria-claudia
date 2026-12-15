@@ -56,7 +56,15 @@ const t = {
         texto_boton: 'Pedir contra entrega', precio_boton: '', variant_id: V, url_boton: '#cantidad', texto_boton_2: '',
         riesgo_1: 'Pagas al recibir', riesgo_2: 'Envío gratis a toda Colombia', riesgo_3: 'Llega antes del 24 de diciembre', metodos_pago: 'Contraentrega, Efectivo',
         tamano_titulo: 56, tamano_titulo_movil: 34 } },
-    cantidad: { type: 'tovelya-selector-cantidad', settings: { titulo: '¿Cuántas tablas quieres?', ancla: 'cantidad', nota: '🎄 Pide hasta el 18 de diciembre y te llega antes del 24 · No pagas nada ahora' } },
+    cantidad: { type: 'tovelya-packs', blocks: {
+      k1: { type: 'oferta', settings: { variante: 1, imagen: img('pack-1').replace('.jpg', '.png'), titulo: '1 tabla', detalle: 'Para empezar la diversión 🍦', badge: '✅ Envío gratis', color_badge: '#0EA5E9' } },
+      k2: { type: 'oferta', settings: { variante: 2, imagen: img('pack-2').replace('.jpg', '.png'), titulo: '2 tablas', detalle: 'Para hermanos y primos', badge: '🔥 Más elegida', color_badge: '#E8507A' } },
+      k3: { type: 'oferta', settings: { variante: 3, imagen: img('pack-3').replace('.jpg', '.png'), titulo: '3 tablas', detalle: 'Para toda la familia o regalar', badge: '🎁 Mejor precio', color_badge: '#7C3AED' } } },
+      block_order: ['k1', 'k2', 'k3'],
+      settings: { ancla: 'cantidad', titulo: '¿Cuántas tablas quieres?', inicial: 2, fecha_limite: '2026-12-18T23:59:00-05:00',
+        urgencia: '🎄 Pide antes de que se acabe el tiempo y te llega antes del 24',
+        texto_boton: '✅ Pedir [oferta] · [precio]', nota: 'No pagas nada ahora · Pagas en efectivo al recibir',
+        sellos: '🚚 Envío gratis | ⚡ Envíos rápidos y confiables | 💬 Confirmamos por WhatsApp' } },
     confianza: { type: 'tovelya-cepillo-v2-confianza', blocks: {
       c1: { type: 'item', settings: { icono: 'billete', titulo: 'Pago al recibir', subtitulo: 'Cero pago adelantado' } },
       c2: { type: 'item', settings: { icono: 'camion', titulo: 'Envío gratis', subtitulo: 'A toda Colombia' } },

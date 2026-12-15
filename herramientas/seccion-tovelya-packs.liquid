@@ -1,0 +1,188 @@
+{%- comment -%}
+  Ofertas por cantidad llamativas (Samuel, 2026-12-15, inspirado en la página de onstokcolombia):
+  tarjetas con foto, etiqueta que rebota ("Más elegida", "Mejor precio"), precio por unidad, ahorro real contra comprar sueltas,
+  tarjeta elegida resaltada, botón que late y contador REAL hasta la fecha límite de envío. Sin vendidos ni stock inventados.
+  Cambia ?variant= en la URL (EasySell la toma) y el botón abre el formulario de pago contra entrega.
+{%- endcomment -%}
+{%- if product and product.variants.size > 0 -%}
+{%- style -%}
+#shopify-section-{{ section.id }} .tov-pk{ --fondo: {{ section.settings.color_fondo }} !important; --tinta: #10243F !important; --suave: #52637A !important; --linea: #D9E3EA !important; --verde: #0A7A6E !important; --elegida: {{ section.settings.color_elegida }} !important; --borde-elegida: {{ section.settings.color_borde_elegida }} !important; padding: 28px 16px 32px !important; background: var(--fondo) !important; color: var(--tinta) !important; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: 15px !important; line-height: 1.35 !important; }
+#shopify-section-{{ section.id }} .tov-pk :where(h2,p,b,s,em,strong,span,small,button){ color: inherit !important; font-family: inherit !important; }
+#shopify-section-{{ section.id }} .tov-pk *{ box-sizing: border-box !important; }
+#shopify-section-{{ section.id }} .tov-pk__c{ width: min(100%, 580px) !important; margin: 0 auto !important; }
+#shopify-section-{{ section.id }} .tov-pk__urg{ margin: 0 0 4px !important; text-align: center !important; font-size: 13px !important; font-weight: 800 !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #C2410C !important; }
+#shopify-section-{{ section.id }} .tov-pk__reloj{ display: flex !important; justify-content: center !important; gap: 6px !important; margin: 6px 0 14px !important; }
+#shopify-section-{{ section.id }} .tov-pk__reloj[hidden]{ display: none !important; }
+#shopify-section-{{ section.id }} .tov-pk__u{ min-width: 52px !important; padding: 6px 4px !important; border-radius: 10px !important; background: #10243F !important; color: #FFFFFF !important; text-align: center !important; }
+#shopify-section-{{ section.id }} .tov-pk__u b{ display: block !important; font-family: "Inter", system-ui, sans-serif !important; font-size: 20px !important; font-weight: 800 !important; line-height: 1.1 !important; font-variant-numeric: tabular-nums !important; }
+#shopify-section-{{ section.id }} .tov-pk__u small{ display: block !important; font-size: 10px !important; opacity: .8 !important; text-transform: uppercase !important; letter-spacing: .05em !important; }
+#shopify-section-{{ section.id }} .tov-pk__h{ margin: 0 0 16px !important; font-family: "Inter", system-ui, sans-serif !important; font-size: 22px !important; font-weight: 800 !important; text-align: center !important; line-height: 1.15 !important; }
+#shopify-section-{{ section.id }} .tov-pk__lista{ display: grid !important; gap: 14px !important; }
+#shopify-section-{{ section.id }} .tov-pk__op{ position: relative !important; display: grid !important; grid-template-columns: 72px minmax(0,1fr) auto !important; gap: 12px !important; align-items: center !important; width: 100% !important; margin: 0 !important; padding: 12px !important; border-radius: 14px !important; background: #FFFFFF !important; border: 2px solid var(--linea) !important; text-align: left !important; cursor: pointer !important; color: var(--tinta) !important; transition: transform 160ms cubic-bezier(.22,.8,.35,1), border-color 160ms, background-color 160ms, box-shadow 160ms !important; -webkit-tap-highlight-color: transparent !important; }
+#shopify-section-{{ section.id }} .tov-pk__op:active{ transform: scale(.98) !important; }
+#shopify-section-{{ section.id }} .tov-pk__op[aria-checked="true"]{ background: var(--elegida) !important; border-color: var(--borde-elegida) !important; box-shadow: 0 10px 24px -14px rgba(16,36,63,.5) !important; animation: tov-pk-pop 320ms cubic-bezier(.22,.8,.35,1) !important; }
+#shopify-section-{{ section.id }} .tov-pk__img{ width: 72px !important; height: 72px !important; border-radius: 10px !important; background: #FFFFFF !important; object-fit: contain !important; border: 1px solid var(--linea) !important; }
+#shopify-section-{{ section.id }} .tov-pk__t{ display: block !important; font-size: 16px !important; font-weight: 800 !important; }
+#shopify-section-{{ section.id }} .tov-pk__d{ display: block !important; margin-top: 2px !important; font-size: 13px !important; color: var(--suave) !important; }
+#shopify-section-{{ section.id }} .tov-pk__cu{ display: block !important; margin-top: 2px !important; font-size: 13px !important; font-weight: 800 !important; color: var(--verde) !important; }
+#shopify-section-{{ section.id }} .tov-pk__badge{ display: inline-flex !important; align-items: center !important; gap: 4px !important; margin-top: 6px !important; padding: 3px 10px !important; border-radius: 8px !important; font-size: 12px !important; font-weight: 800 !important; color: #FFFFFF !important; animation: tov-pk-rebote 1.6s ease-in-out infinite !important; transform-origin: left center !important; }
+#shopify-section-{{ section.id }} .tov-pk__p{ text-align: right !important; white-space: nowrap !important; }
+#shopify-section-{{ section.id }} .tov-pk__p s{ display: block !important; font-size: 12px !important; color: var(--suave) !important; }
+#shopify-section-{{ section.id }} .tov-pk__p b{ display: block !important; font-family: "Inter", system-ui, sans-serif !important; font-size: 20px !important; font-weight: 800 !important; color: var(--tinta) !important; }
+#shopify-section-{{ section.id }} .tov-pk__p em{ display: block !important; margin-top: 2px !important; font-style: normal !important; font-size: 12px !important; font-weight: 800 !important; color: var(--verde) !important; }
+#shopify-section-{{ section.id }} .tov-pk__check{ position: absolute !important; top: -9px !important; right: -9px !important; display: none !important; place-items: center !important; width: 26px !important; height: 26px !important; border-radius: 50% !important; background: var(--borde-elegida) !important; color: #FFFFFF !important; font-size: 15px !important; font-weight: 800 !important; }
+#shopify-section-{{ section.id }} .tov-pk__op[aria-checked="true"] .tov-pk__check{ display: grid !important; }
+#shopify-section-{{ section.id }} .tov-pk__cta{ display: block !important; width: 100% !important; margin-top: 18px !important; padding: 17px 16px !important; color: #0F223B !important; background: linear-gradient(135deg, #FFB547, #FF8A1F) !important; border: 0 !important; border-radius: 999px !important; font-family: "Manrope", system-ui, sans-serif !important; font-size: 17px !important; font-weight: 800 !important; line-height: 1.2 !important; cursor: pointer !important; box-shadow: 0 14px 30px -14px rgba(255,138,31,.8) !important; animation: tov-pk-late 1.8s ease-in-out infinite !important; }
+#shopify-section-{{ section.id }} .tov-pk__nota{ margin: 10px 0 0 !important; font-size: 13px !important; text-align: center !important; color: var(--suave) !important; }
+#shopify-section-{{ section.id }} .tov-pk__sellos{ display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 6px 14px !important; margin-top: 10px !important; font-size: 12.5px !important; font-weight: 700 !important; color: var(--tinta) !important; }
+#shopify-section-{{ section.id }} button:focus-visible{ outline: 3px solid #2E6FD9 !important; outline-offset: 3px !important; }
+@keyframes tov-pk-rebote{ 0%,100%{ transform: translateY(0) scale(1); } 15%{ transform: translateY(-3px) scale(1.06); } 30%{ transform: translateY(0) scale(1); } 45%{ transform: translateY(-1px) scale(1.02); } 60%{ transform: translateY(0) scale(1); } }
+@keyframes tov-pk-late{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.035); } }
+@keyframes tov-pk-pop{ 0%{ transform: scale(.97); } 60%{ transform: scale(1.02); } 100%{ transform: scale(1); } }
+@media screen and (min-width: 750px){
+#shopify-section-{{ section.id }} .tov-pk{ padding: 40px 24px 48px !important; }
+#shopify-section-{{ section.id }} .tov-pk__h{ font-size: 28px !important; }
+#shopify-section-{{ section.id }} .tov-pk__op{ grid-template-columns: 84px minmax(0,1fr) auto !important; padding: 14px 16px !important; }
+#shopify-section-{{ section.id }} .tov-pk__img{ width: 84px !important; height: 84px !important; }
+#shopify-section-{{ section.id }} .tov-pk__t{ font-size: 18px !important; }
+#shopify-section-{{ section.id }} .tov-pk__p b{ font-size: 24px !important; }
+}
+@media (prefers-reduced-motion: reduce){
+#shopify-section-{{ section.id }} .tov-pk *{ animation: none !important; transition-duration: 1ms !important; }
+}
+{%- endstyle -%}
+
+{%- assign unidad = product.variants.first.price -%}
+<section class="tov-pk tov-pk-{{ section.id }}" id="{{ section.settings.ancla }}" data-inicial="{{ section.settings.inicial }}" data-texto="{{ section.settings.texto_boton | escape }}" data-limite="{{ section.settings.fecha_limite | escape }}" data-variante="{{ product.variants.first.id }}">
+  <div class="tov-pk__c">
+    {%- if section.settings.urgencia != blank -%}<p class="tov-pk__urg">{{ section.settings.urgencia }}</p>{%- endif -%}
+    {%- if section.settings.fecha_limite != blank -%}
+    <div class="tov-pk__reloj" data-reloj hidden aria-live="off">
+      <div class="tov-pk__u"><b data-d>0</b><small>{{ section.settings.texto_dias }}</small></div>
+      <div class="tov-pk__u"><b data-h>00</b><small>{{ section.settings.texto_horas }}</small></div>
+      <div class="tov-pk__u"><b data-m>00</b><small>{{ section.settings.texto_minutos }}</small></div>
+      <div class="tov-pk__u"><b data-s>00</b><small>{{ section.settings.texto_segundos }}</small></div>
+    </div>
+    {%- endif -%}
+    <h2 class="tov-pk__h">{{ section.settings.titulo }}</h2>
+    <div class="tov-pk__lista" role="radiogroup" aria-label="{{ section.settings.titulo | escape }}">
+      {%- for block in section.blocks -%}
+        {%- assign i = block.settings.variante | minus: 1 -%}
+        {%- assign v = product.variants[i] -%}
+        {%- if v -%}
+          {%- assign n = block.settings.variante -%}
+          {%- assign sueltas = unidad | times: n -%}
+          {%- assign ahorro = sueltas | minus: v.price -%}
+          {%- assign cu = v.price | divided_by: n | plus: 50 | divided_by: 100 | times: 100 -%}
+          <button type="button" class="tov-pk__op" role="radio" aria-checked="false" data-v="{{ v.id }}" data-pos="{{ n }}" data-t="{{ block.settings.titulo | escape }}" data-p="{{ v.price | money_without_trailing_zeros | escape }}" {{ block.shopify_attributes }}>
+            <span class="tov-pk__check" aria-hidden="true">✓</span>
+            {%- if block.settings.imagen != blank -%}
+              {{ block.settings.imagen | image_url: width: 200 | image_tag: class: 'tov-pk__img', loading: 'lazy', alt: block.settings.titulo }}
+            {%- else -%}<span class="tov-pk__img"></span>{%- endif -%}
+            <span>
+              <span class="tov-pk__t">{{ block.settings.titulo }}</span>
+              {%- if block.settings.detalle != blank -%}<span class="tov-pk__d">{{ block.settings.detalle }}</span>{%- endif -%}
+              {%- if n > 1 -%}<span class="tov-pk__cu">{{ section.settings.texto_sale }} {{ cu | money_without_trailing_zeros }} {{ section.settings.texto_cu }}</span>{%- endif -%}
+              {%- if block.settings.badge != blank -%}<span class="tov-pk__badge" style="background: {{ block.settings.color_badge }} !important;">{{ block.settings.badge }}</span>{%- endif -%}
+            </span>
+            <span class="tov-pk__p">
+              {%- if ahorro > 0 -%}<s aria-label="{{ section.settings.texto_sueltas }} {{ sueltas | money_without_trailing_zeros }}">{{ sueltas | money_without_trailing_zeros }}</s>{%- endif -%}
+              <b>{{ v.price | money_without_trailing_zeros }}</b>
+              {%- if ahorro > 0 -%}<em>{{ section.settings.texto_ahorras }} {{ ahorro | money_without_trailing_zeros }}</em>{%- endif -%}
+            </span>
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <button type="button" class="tov-pk__cta" data-pk-pedir>{{ section.settings.texto_boton }}</button>
+    {%- if section.settings.nota != blank -%}<p class="tov-pk__nota">{{ section.settings.nota }}</p>{%- endif -%}
+    {%- if section.settings.sellos != blank -%}<div class="tov-pk__sellos">{%- assign ss = section.settings.sellos | split: '|' -%}{%- for x in ss -%}<span>{{ x | strip }}</span>{%- endfor -%}</div>{%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function(){
+    var root = document.querySelector('.tov-pk-{{ section.id }}');
+    if (!root || root.dataset.init) return;
+    root.dataset.init = '1';
+    var ops = root.querySelectorAll('[data-v]'), cta = root.querySelector('[data-pk-pedir]');
+    function marcar(op){
+      ops.forEach(function(o){ o.setAttribute('aria-checked', o === op ? 'true' : 'false'); });
+      if (cta) cta.textContent = root.dataset.texto.replace('[oferta]', op.dataset.t).replace('[precio]', op.dataset.p);
+      var u = new URL(location.href); u.searchParams.set('variant', op.dataset.v); history.replaceState(history.state, '', u.toString());
+    }
+    if (ops.length){
+      var actual = new URL(location.href).searchParams.get('variant'), ini = null;
+      ops.forEach(function(o){ if (actual && o.dataset.v === actual) ini = o; });
+      if (!ini) ops.forEach(function(o){ if (!ini && o.dataset.pos === root.dataset.inicial) ini = o; });
+      marcar(ini || ops[0]);
+    }
+    root.addEventListener('click', function(e){
+      var o = e.target.closest('[data-v]');
+      if (o){ marcar(o); return; }
+      if (e.target.closest('[data-pk-pedir]')){
+        if (typeof window.openTysloForm === 'function'){ window.openTysloForm(); return; }
+        var v = new URL(location.href).searchParams.get('variant') || root.dataset.variante;
+        location.href = '{{ routes.cart_url }}/' + v + ':1';
+      }
+    });
+    var reloj = root.querySelector('[data-reloj]'), limite = Date.parse(root.dataset.limite);
+    if (reloj && !isNaN(limite)){
+      var d = reloj.querySelector('[data-d]'), h = reloj.querySelector('[data-h]'), m = reloj.querySelector('[data-m]'), s = reloj.querySelector('[data-s]');
+      var dos = function(x){ return (x < 10 ? '0' : '') + x; };
+      var tic = function(){
+        var r = Math.floor((limite - Date.now()) / 1000);
+        if (r <= 0){ reloj.hidden = true; var u = root.querySelector('.tov-pk__urg'); if (u) u.hidden = true; clearInterval(t); return; }
+        reloj.hidden = false;
+        d.textContent = Math.floor(r / 86400); h.textContent = dos(Math.floor(r % 86400 / 3600)); m.textContent = dos(Math.floor(r % 3600 / 60)); s.textContent = dos(r % 60);
+      };
+      var t = setInterval(tic, 1000); tic();
+    }
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ofertas llamativas",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "ancla", "label": "Ancla", "default": "cantidad" },
+    { "type": "text", "id": "urgencia", "label": "Texto de urgencia (sobre el contador)", "default": "🎄 Pide antes de que se acabe el tiempo y te llega antes del 24", "info": "Se esconde solo cuando pasa la fecha límite" },
+    { "type": "text", "id": "fecha_limite", "label": "Fecha límite del contador", "default": "2026-12-18T23:59:00-05:00", "info": "Formato 2026-12-18T23:59:00-05:00 (hora Colombia). Vacío = sin contador" },
+    { "type": "text", "id": "texto_dias", "label": "Etiqueta días", "default": "días" },
+    { "type": "text", "id": "texto_horas", "label": "Etiqueta horas", "default": "horas" },
+    { "type": "text", "id": "texto_minutos", "label": "Etiqueta minutos", "default": "min" },
+    { "type": "text", "id": "texto_segundos", "label": "Etiqueta segundos", "default": "seg" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "¿Cuántas quieres?" },
+    { "type": "range", "id": "inicial", "label": "Oferta marcada al entrar", "min": 1, "max": 6, "step": 1, "default": 2 },
+    { "type": "text", "id": "texto_sale", "label": "Texto antes del precio por unidad", "default": "Sale a" },
+    { "type": "text", "id": "texto_cu", "label": "Texto después del precio por unidad", "default": "c/u" },
+    { "type": "text", "id": "texto_ahorras", "label": "Texto del ahorro", "default": "Ahorras" },
+    { "type": "text", "id": "texto_sueltas", "label": "Texto accesible del precio comprando sueltas", "default": "Comprando por separado" },
+    { "type": "text", "id": "texto_boton", "label": "Texto del botón", "default": "Pedir [oferta] · [precio]", "info": "[oferta] y [precio] se cambian por la oferta marcada" },
+    { "type": "text", "id": "nota", "label": "Nota bajo el botón", "default": "No pagas nada ahora · Pagas en efectivo al recibir" },
+    { "type": "text", "id": "sellos", "label": "Sellos bajo el botón (separados por |)", "default": "🚚 Envío gratis | ⚡ Envíos rápidos y confiables | 💬 Confirmamos por WhatsApp" },
+    { "type": "header", "content": "Colores" },
+    { "type": "color", "id": "color_fondo", "label": "Fondo", "default": "#F5F9F8" },
+    { "type": "color", "id": "color_elegida", "label": "Tarjeta elegida (fondo)", "default": "#FFE7A3" },
+    { "type": "color", "id": "color_borde_elegida", "label": "Tarjeta elegida (borde)", "default": "#10243F" }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    { "type": "oferta", "name": "Oferta", "settings": [
+      { "type": "range", "id": "variante", "label": "Variante del producto (1ª, 2ª…) = cantidad", "min": 1, "max": 6, "step": 1, "default": 1 },
+      { "type": "image_picker", "id": "imagen", "label": "Foto pequeña" },
+      { "type": "text", "id": "titulo", "label": "Título", "default": "1 unidad" },
+      { "type": "text", "id": "detalle", "label": "Detalle", "default": "Para empezar" },
+      { "type": "text", "id": "badge", "label": "Etiqueta que rebota", "info": "Vacío = sin etiqueta" },
+      { "type": "color", "id": "color_badge", "label": "Color de la etiqueta", "default": "#E8507A" }
+    ] }
+  ],
+  "presets": [ { "name": "Ofertas llamativas", "blocks": [
+    { "type": "oferta", "settings": { "variante": 1, "titulo": "1 unidad", "detalle": "Para empezar" } },
+    { "type": "oferta", "settings": { "variante": 2, "titulo": "2 unidades", "detalle": "Para compartir", "badge": "🔥 Más elegida", "color_badge": "#E8507A" } },
+    { "type": "oferta", "settings": { "variante": 3, "titulo": "3 unidades", "detalle": "Para toda la familia", "badge": "🎁 Mejor precio", "color_badge": "#0A7A6E" } }
+  ] } ]
+}
+{% endschema %}
