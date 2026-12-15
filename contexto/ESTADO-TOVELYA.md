@@ -425,4 +425,8 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
     - Fotos deslizables arriba (7: hero, real, rollos, hermanos, sabores, yogur, verde), selector de 1/2/3 tablas, confianza, 10 banners 4:5 con un botón cada 2, formulario, cierre y barra fija. Incluye "Llega antes del 24".
     - Banners: `herramientas/banners-tabla-helados.sh` (`tovelya-helados-b1…b10`). Plantilla: `herramientas/plantilla-tabla-helados-v2.mjs`.
     - Las secciones rosadas `tovelya-helados-*` quedan en el tema sin usarse (la v1 se regenera con `herramientas/helados/plantilla-tabla-helados.mjs`).
+  - **v3, mezcla (2026-12-15, Samuel: "haz una combinación entre ambas, texto e imágenes, porque la landing se acaba de una"):** misma parte de arriba (fotos deslizables, packs, confianza) y después se alternan 2 banners + botón con una sección de texto:
+    - orden: banners 1-2 → problema (azul oscuro) → beneficios → banners 3-4 → carrusel "Míralo" (8 fotos) → banners 5-6 → comparación → banners 7-8 → garantía con WhatsApp → banners 9-10 → preguntas → formulario → cierre → pie → barra fija.
+    - Las secciones `tovelya-helados-*` se pasaron a colores (azul marino, verde azulado, naranja) y letras (Inter/Manrope) de Tovelya, así que se ven igual que el resto. Cada grupo de banners es una sección `tovelya-imagenes` aparte.
+    - **Este es el formato recomendado para las próximas landings largas.**
   - Falta que Samuel toque **Publicar** en el tema 183460331767.

@@ -26,11 +26,11 @@ const iconoSetting = (def) => ({ type: 'select', id: 'icono', label: 'Ícono', d
   options: Object.keys(ICONOS).map((k) => ({ value: k, label: k[0].toUpperCase() + k.slice(1) })) });
 
 const COLORES = {
-  fondo: ['Fondo', '#FFF8F4'], fondo_2: ['Fondo degradado (abajo)', '#FFF8F4'], texto: ['Texto', '#2B1E2F'],
-  texto_suave: ['Texto suave', '#6B5A6E'], acento: ['Acento (rosado)', '#E8507A'], acento_oscuro: ['Acento oscuro', '#C93A63'],
-  acento_suave: ['Acento suave', '#FFD6E2'], menta: ['Verde', '#1FA88F'], menta_suave: ['Verde suave', '#D7F4EC'],
-  boton: ['Botón (naranja)', '#FF8A1F'], boton_2: ['Botón (degradado)', '#FFB547'], boton_texto: ['Texto del botón', '#2B1E2F'],
-  linea: ['Bordes', '#F1DCE3'], tarjeta: ['Tarjetas', '#FFFFFF']
+  fondo: ['Fondo', '#FFFFFF'], fondo_2: ['Fondo degradado (abajo)', '#FFFFFF'], texto: ['Texto', '#10243F'],
+  texto_suave: ['Texto suave', '#52637A'], acento: ['Acento', '#0A7A6E'], acento_oscuro: ['Acento oscuro', '#0A7A6E'],
+  acento_suave: ['Acento suave', '#CFF5EE'], menta: ['Verde', '#1FB36B'], menta_suave: ['Verde suave', '#DFF5EA'],
+  boton: ['Botón (naranja)', '#FF8A1F'], boton_2: ['Botón (degradado)', '#FFB547'], boton_texto: ['Texto del botón', '#0F223B'],
+  linea: ['Bordes', '#D9E3EA'], tarjeta: ['Tarjetas', '#FFFFFF']
 };
 
 function seccion({ archivo, nombre, raiz, colores = {}, tam = {}, pad = [24, 40, 40, 56], css, html, js = '', settings = [], blocks, max, preset, ancho = 1100, sinBoton = false }) {
@@ -50,7 +50,7 @@ function seccion({ archivo, nombre, raiz, colores = {}, tam = {}, pad = [24, 40,
     padding-bottom: {{ section.settings.padding_inferior_movil }}px !important;
     background: linear-gradient(180deg, var(--c-fondo), var(--c-fondo-2)) !important;
     color: var(--c-texto) !important;
-    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif !important;
     font-size: var(--t-texto) !important;
     line-height: 1.5 !important;
     -webkit-font-smoothing: antialiased !important;
@@ -60,11 +60,11 @@ function seccion({ archivo, nombre, raiz, colores = {}, tam = {}, pad = [24, 40,
   ${R} img{ display: block !important; max-width: 100% !important; height: auto !important; }
   ${R} p{ margin: 0 !important; }
   ${R} .th__wrap{ max-width: var(--ancho) !important; margin-inline: auto !important; padding-inline: 20px !important; }
-  ${R} .th__h{ margin: 0 !important; font-family: "Baloo 2", "Nunito", system-ui, sans-serif !important; font-size: var(--t-titulo) !important; font-weight: 800 !important; line-height: 1.08 !important; letter-spacing: -.01em !important; overflow-wrap: anywhere !important; }
+  ${R} .th__h{ margin: 0 !important; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: var(--t-titulo) !important; font-weight: 800 !important; line-height: 1.08 !important; letter-spacing: -.01em !important; overflow-wrap: anywhere !important; }
   ${R} .th__h em{ font-style: normal !important; color: var(--c-acento) !important; }
   ${R} .th__eyebrow{ display: inline-block !important; margin-bottom: 12px !important; padding: 4px 12px !important; border-radius: 999px !important; background: var(--c-acento-suave) !important; color: var(--c-acento-oscuro) !important; font-weight: 800 !important; font-size: 14px !important; }
   ${R} .th__lead{ color: var(--c-texto-suave) !important; }
-  ${R} .th__btn{ display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; min-height: 58px !important; margin: 0 !important; padding: 14px 18px !important; border: 0 !important; border-radius: 999px !important; background: linear-gradient(135deg, var(--c-boton-2), var(--c-boton)) !important; color: var(--c-boton-texto) !important; font-family: "Nunito", system-ui, sans-serif !important; font-size: var(--t-boton, 17px) !important; font-weight: 800 !important; line-height: 1.15 !important; text-align: center !important; text-decoration: none !important; cursor: pointer !important; box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--c-boton) 80%, transparent) !important; -webkit-tap-highlight-color: transparent !important; transition: transform 150ms cubic-bezier(.22,.8,.35,1), box-shadow 150ms cubic-bezier(.22,.8,.35,1) !important; }
+  ${R} .th__btn{ display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; min-height: 58px !important; margin: 0 !important; padding: 14px 18px !important; border: 0 !important; border-radius: 999px !important; background: linear-gradient(135deg, var(--c-boton-2), var(--c-boton)) !important; color: var(--c-boton-texto) !important; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: var(--t-boton, 17px) !important; font-weight: 800 !important; line-height: 1.15 !important; text-align: center !important; text-decoration: none !important; cursor: pointer !important; box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--c-boton) 80%, transparent) !important; -webkit-tap-highlight-color: transparent !important; transition: transform 150ms cubic-bezier(.22,.8,.35,1), box-shadow 150ms cubic-bezier(.22,.8,.35,1) !important; }
   ${R} .th__btn:active{ transform: translateY(2px) scale(.98) !important; box-shadow: none !important; }
   ${R} .th__riesgo{ margin-top: 10px !important; text-align: center !important; font-size: 14px !important; color: var(--c-texto-suave) !important; }
   ${R} a:focus-visible, ${R} button:focus-visible, ${R} summary:focus-visible, ${R} [tabindex]:focus-visible{ outline: 3px solid #2E6FD9 !important; outline-offset: 3px !important; }
@@ -130,7 +130,7 @@ const VAR = `data-variante="{{ product.selected_or_first_available_variant.id }}
 // 1. Barra superior
 seccion({
   archivo: 'topbar', nombre: 'Helados · Barra superior', raiz: 'th-top', pad: [0, 0, 0, 0], tam: { texto: [14, 14] }, sinBoton: true,
-  colores: { fondo: '#3A1F33', fondo_2: '#5A2747', texto: '#FFFFFF' },
+  colores: { fondo: '#0F223B', fondo_2: '#16355C', texto: '#FFFFFF' },
   settings: [{ type: 'text', id: 'texto', label: 'Texto', default: '🚚 Envío GRATIS a toda Colombia · 💵 Pagas al recibir' },
     { type: 'checkbox', id: 'cargar_fuentes', label: 'Cargar tipografías (Baloo 2 y Nunito)', default: true }],
   css: (R) => `  ${R}{ background: linear-gradient(90deg, var(--c-fondo), var(--c-fondo-2)) !important; }
@@ -146,7 +146,7 @@ seccion({
 // 2. Hero
 seccion({
   archivo: 'hero', nombre: 'Helados · Inicio', raiz: 'th-hero', pad: [16, 24, 56, 56], tam: { titulo: [34, 52], texto: [17, 19], boton: [17, 17], precio: [34, 42] },
-  colores: { fondo: '#FFEFF3' },
+  colores: { fondo: '#EAF4F2' },
   settings: [
     { type: 'image_picker', id: 'imagen', label: 'Foto principal' },
     { type: 'text', id: 'alt', label: 'Texto alternativo de la foto', default: 'Mamá e hija haciendo helado en rollitos con la tabla' },
@@ -167,7 +167,7 @@ seccion({
   ${R} .th-hero__chip{ position: absolute !important; left: 12px !important; top: 12px !important; padding: 6px 12px !important; border-radius: 999px !important; background: #FFFFFF !important; color: var(--c-texto) !important; font-weight: 800 !important; font-size: 13px !important; box-shadow: 0 4px 14px rgba(0,0,0,.1) !important; }
   ${R} .th-hero__sub{ margin-top: 8px !important; }
   ${R} .th-hero__precio{ display: flex !important; align-items: baseline !important; flex-wrap: wrap !important; gap: 4px 12px !important; margin: 12px 0 !important; }
-  ${R} .th-hero__actual{ font-family: "Baloo 2", "Nunito", system-ui, sans-serif !important; font-size: var(--t-precio) !important; font-weight: 800 !important; line-height: 1 !important; }
+  ${R} .th-hero__actual{ font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: var(--t-precio) !important; font-weight: 800 !important; line-height: 1 !important; }
   ${R} .th-hero__ahorro{ padding: 3px 10px !important; border-radius: 999px !important; background: var(--c-menta-suave) !important; color: var(--c-menta) !important; font-weight: 800 !important; font-size: 13px !important; }
   @media screen and (min-width: 750px){
     ${R} .th-hero__grid{ grid-template-columns: minmax(0,6fr) minmax(0,5fr) !important; align-items: center !important; gap: 56px !important; }
@@ -228,7 +228,7 @@ seccion({
 // 4. Problema
 seccion({
   archivo: 'problema', nombre: 'Helados · Problema', raiz: 'th-prob', pad: [40, 40, 56, 56], tam: { titulo: [28, 38], texto: [17, 19], cierre: [20, 22] }, sinBoton: true,
-  colores: { fondo: '#3A1F33', fondo_2: '#5A2747', texto: '#FFFFFF' },
+  colores: { fondo: '#0F223B', fondo_2: '#16355C', texto: '#FFFFFF' },
   max: 6,
   settings: [{ type: 'text', id: 'titulo', label: 'Título', default: '"Mami, ¿me compras un helado?"' },
     { type: 'text', id: 'cierre', label: 'Frase final', default: '¿Y si el helado lo hacen ustedes, juntos?' }],
@@ -237,7 +237,7 @@ seccion({
   css: (R) => `  ${R}{ background: linear-gradient(160deg, var(--c-fondo), var(--c-fondo-2)) !important; }
   ${R} .th-prob__lista{ display: grid !important; gap: 12px !important; margin: 24px 0 0 !important; padding: 0 !important; list-style: none !important; }
   ${R} .th-prob__lista li{ margin: 0 !important; padding: 14px 16px !important; border-radius: 12px !important; background: color-mix(in srgb, #FFFFFF 9%, transparent) !important; }
-  ${R} .th-prob__cierre{ margin-top: 24px !important; font-family: "Baloo 2", "Nunito", system-ui, sans-serif !important; font-size: var(--t-cierre) !important; font-weight: 700 !important; line-height: 1.15 !important; color: var(--c-acento-suave) !important; }`,
+  ${R} .th-prob__cierre{ margin-top: 24px !important; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: var(--t-cierre) !important; font-weight: 700 !important; line-height: 1.15 !important; color: var(--c-acento-suave) !important; }`,
   html: `<section class="th-prob th-prob-{{ section.id }}">
   <div class="th__wrap">
     <h2 class="th__h">{{ section.settings.titulo }}</h2>
@@ -264,7 +264,7 @@ seccion({
   ${R} .th-sol__b{ display: grid !important; grid-template-columns: 52px minmax(0,1fr) !important; gap: 14px !important; align-items: center !important; padding: 14px !important; border-radius: 18px !important; background: var(--c-tarjeta) !important; border: 1px solid var(--c-linea) !important; }
   ${R} .th-sol__ico{ display: grid !important; place-items: center !important; width: 52px !important; height: 52px !important; border-radius: 16px !important; background: var(--c-acento-suave) !important; color: var(--c-acento-oscuro) !important; }
   ${R} .th-sol__ico svg{ width: 28px !important; height: 28px !important; }
-  ${R} .th-sol__b h3{ margin: 0 !important; font-family: "Baloo 2", "Nunito", system-ui, sans-serif !important; font-size: var(--t-item) !important; font-weight: 800 !important; line-height: 1.1 !important; }
+  ${R} .th-sol__b h3{ margin: 0 !important; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: var(--t-item) !important; font-weight: 800 !important; line-height: 1.1 !important; }
   ${R} .th-sol__b p{ color: var(--c-texto-suave) !important; }
   @media screen and (min-width: 750px){ ${R} .th-sol__grid{ grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 16px !important; } ${R} .th-sol__b{ padding: 18px !important; } }`,
   html: `<section class="th-sol th-sol-{{ section.id }}">
@@ -283,7 +283,7 @@ seccion({
 // 6. Demostración (carrusel de fotos)
 seccion({
   archivo: 'demo', nombre: 'Helados · Fotos', raiz: 'th-demo', pad: [40, 40, 56, 56], tam: { titulo: [28, 38], texto: [17, 18] }, sinBoton: true,
-  colores: { fondo: '#FFEFF3', fondo_2: '#FFEFF3' },
+  colores: { fondo: '#F5F9F8', fondo_2: '#F5F9F8' },
   max: 10,
   settings: [{ type: 'text', id: 'eyebrow', label: 'Etiqueta', default: 'Míralo' },
     { type: 'inline_richtext', id: 'titulo', label: 'Título', default: 'Así quedan <em>tus rollitos</em>' },
@@ -357,7 +357,7 @@ seccion({
 // 8. Cómo se usa
 seccion({
   archivo: 'pasos', nombre: 'Helados · Pasos', raiz: 'th-pasos', pad: [40, 40, 56, 56], tam: { titulo: [28, 38], texto: [15, 16], boton: [17, 17], item: [20, 22] },
-  colores: { fondo: '#D7F4EC', fondo_2: '#FFF8F4' },
+  colores: { fondo: '#E6F7F3', fondo_2: '#FFFFFF' },
   max: 6,
   settings: [{ type: 'text', id: 'eyebrow', label: 'Etiqueta', default: 'Así de fácil' },
     { type: 'inline_richtext', id: 'titulo', label: 'Título', default: 'Cómo se usa, <em>en 3 pasos</em>' },
@@ -373,7 +373,7 @@ seccion({
   ${R} .th-pasos__paso img, ${R} .th-pasos__ph{ width: 120px !important; height: 120px !important; object-fit: cover !important; border-radius: 18px !important; }
   ${R} .th-pasos__ph{ border: 2px dashed var(--c-linea) !important; background: var(--c-tarjeta) !important; }
   ${R} .th-pasos__num{ display: inline-grid !important; place-items: center !important; width: 30px !important; height: 30px !important; margin-bottom: 6px !important; border-radius: 50% !important; background: var(--c-boton) !important; color: #FFFFFF !important; font-weight: 800 !important; }
-  ${R} .th-pasos__paso h3{ margin: 0 !important; font-family: "Baloo 2", "Nunito", system-ui, sans-serif !important; font-size: var(--t-item) !important; font-weight: 800 !important; line-height: 1.1 !important; }
+  ${R} .th-pasos__paso h3{ margin: 0 !important; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: var(--t-item) !important; font-weight: 800 !important; line-height: 1.1 !important; }
   ${R} .th-pasos__paso p{ color: var(--c-texto-suave) !important; }
   @media screen and (min-width: 750px){
     ${R} .th-pasos__lista{ grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 24px !important; }
@@ -416,14 +416,14 @@ seccion({
   preset: [[1, '1 tabla', 'Tabla + 2 espátulas', ''], [2, '2 tablas', 'Una para la casa y otra para regalar', 'MÁS VENDIDO'], [3, '3 tablas', 'Para la familia', '']]
     .map(([v, t, d, b]) => ({ type: 'oferta', settings: { variante: v, titulo: t, detalle: d, badge: b } })),
   css: (R) => `  ${R} .th-of__lista{ display: grid !important; gap: 14px !important; margin-top: 24px !important; }
-  ${R} .th-of__op{ position: relative !important; display: grid !important; grid-template-columns: 24px minmax(0,1fr) auto !important; gap: 12px !important; align-items: center !important; width: 100% !important; margin: 0 !important; padding: 16px !important; border-radius: 18px !important; background: var(--c-tarjeta) !important; border: 2px solid var(--c-linea) !important; text-align: left !important; font-family: "Nunito", system-ui, sans-serif !important; font-size: var(--t-texto) !important; color: var(--c-texto) !important; cursor: pointer !important; line-height: 1.3 !important; }
+  ${R} .th-of__op{ position: relative !important; display: grid !important; grid-template-columns: 24px minmax(0,1fr) auto !important; gap: 12px !important; align-items: center !important; width: 100% !important; margin: 0 !important; padding: 16px !important; border-radius: 18px !important; background: var(--c-tarjeta) !important; border: 2px solid var(--c-linea) !important; text-align: left !important; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: var(--t-texto) !important; color: var(--c-texto) !important; cursor: pointer !important; line-height: 1.3 !important; }
   ${R} .th-of__radio{ width: 22px !important; height: 22px !important; border-radius: 50% !important; border: 2px solid var(--c-linea) !important; }
   ${R} .th-of__op[aria-checked="true"]{ border-color: var(--c-boton) !important; background: #FFF6EC !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-boton) 18%, transparent) !important; }
   ${R} .th-of__op[aria-checked="true"] .th-of__radio{ border: 7px solid var(--c-boton) !important; }
   ${R} .th-of__t{ display: block !important; font-size: 18px !important; font-weight: 800 !important; }
   ${R} .th-of__d{ display: block !important; font-size: 14px !important; color: var(--c-texto-suave) !important; }
   ${R} .th-of__p{ text-align: right !important; }
-  ${R} .th-of__p b{ display: block !important; font-family: "Baloo 2", "Nunito", system-ui, sans-serif !important; font-size: var(--t-precio) !important; font-weight: 800 !important; line-height: 1 !important; }
+  ${R} .th-of__p b{ display: block !important; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: var(--t-precio) !important; font-weight: 800 !important; line-height: 1 !important; }
   ${R} .th-of__p s{ font-size: 13px !important; color: var(--c-texto-suave) !important; }
   ${R} .th-of__ahorro{ display: inline-block !important; margin-top: 4px !important; padding: 2px 8px !important; border-radius: 999px !important; background: var(--c-menta-suave) !important; color: var(--c-menta) !important; font-size: 12px !important; font-weight: 800 !important; white-space: nowrap !important; }
   ${R} .th-of__badge{ position: absolute !important; top: -12px !important; left: 16px !important; padding: 3px 12px !important; border-radius: 999px !important; background: var(--c-acento) !important; color: #FFFFFF !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .03em !important; }
@@ -483,7 +483,7 @@ seccion({
 // 10. Garantía
 seccion({
   archivo: 'garantia', nombre: 'Helados · Garantía', raiz: 'th-gar', pad: [40, 40, 56, 56], tam: { titulo: [28, 38], texto: [15, 16], boton: [17, 17], item: [18, 19] },
-  colores: { fondo: '#3A1F33', fondo_2: '#5A2747', texto: '#FFFFFF', acento: '#FFB547' },
+  colores: { fondo: '#0F223B', fondo_2: '#16355C', texto: '#FFFFFF', acento: '#FFB547' },
   max: 6,
   settings: [{ type: 'inline_richtext', id: 'titulo', label: 'Título', default: 'Compra <em>sin miedo</em>' },
     { type: 'text', id: 'texto_whatsapp', label: 'Texto del botón de WhatsApp', default: 'Escríbenos por WhatsApp' },
@@ -521,7 +521,7 @@ seccion({
 // 11. Pedido (reemplaza el formulario propio: abre EasySell)
 seccion({
   archivo: 'pedido', nombre: 'Helados · Pedido', raiz: 'th-ped', pad: [40, 40, 56, 56], tam: { titulo: [28, 38], texto: [17, 19], boton: [17, 17] },
-  colores: { fondo: '#FFEFF3', fondo_2: '#FFEFF3' },
+  colores: { fondo: '#F5F9F8', fondo_2: '#F5F9F8' },
   settings: [{ type: 'text', id: 'ancla_id', label: 'Ancla de esta sección', default: 'pedido' },
     { type: 'text', id: 'eyebrow', label: 'Etiqueta', default: 'Último paso' },
     { type: 'inline_richtext', id: 'titulo', label: 'Título', default: 'Haz tu pedido, <em>pagas al recibir</em>' },
@@ -529,7 +529,7 @@ seccion({
     { type: 'text', id: 'texto_boton', label: 'Texto del botón', default: 'CONFIRMAR PEDIDO – PAGO AL RECIBIR' },
     ...accionSettings('formulario'),
     { type: 'text', id: 'nota', label: 'Nota bajo el botón', default: 'Envío gratis · Te escribimos por WhatsApp para confirmar' }],
-  css: (R) => `  ${R} .th-ped__caja{ margin-top: 24px !important; padding: 24px 16px !important; border-radius: 18px !important; background: var(--c-tarjeta) !important; border: 1px solid var(--c-linea) !important; box-shadow: 0 18px 40px -28px rgba(58,31,51,.35) !important; text-align: center !important; }
+  css: (R) => `  ${R} .th-ped__caja{ margin-top: 24px !important; padding: 24px 16px !important; border-radius: 18px !important; background: var(--c-tarjeta) !important; border: 1px solid var(--c-linea) !important; box-shadow: 0 18px 40px -28px rgba(16,36,63,.25) !important; text-align: center !important; }
   ${R} .th-ped__txt{ margin-bottom: 16px !important; }
   ${R} .th-ped__cab{ text-align: center !important; }
   @media screen and (min-width: 750px){ ${R} .th-ped__caja{ max-width: 560px !important; margin-inline: auto !important; padding: 32px !important; } ${R} .th__btn{ min-width: 0 !important; width: 100% !important; } }`,
@@ -600,7 +600,7 @@ seccion({
     { type: 'text', id: 'etiqueta_whatsapp', label: 'Etiqueta accesible de WhatsApp', default: 'Escríbenos por WhatsApp' },
     { type: 'color', id: 'color_whatsapp', label: 'Color de WhatsApp', default: '#25D366' }],
   css: (R) => `  ${R}{ padding: 0 !important; background: none !important; }
-  ${R} .th-bar__b{ position: fixed !important; inset-inline: 0 !important; bottom: 0 !important; z-index: 60 !important; display: none !important; align-items: center !important; gap: 10px !important; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) !important; background: var(--c-tarjeta) !important; border-top: 1px solid var(--c-linea) !important; box-shadow: 0 -6px 24px rgba(43,30,47,.1) !important; transform: translateY(110%) !important; visibility: hidden !important; transition: transform 280ms cubic-bezier(.22,.8,.35,1), visibility 0s 280ms !important; }
+  ${R} .th-bar__b{ position: fixed !important; inset-inline: 0 !important; bottom: 0 !important; z-index: 60 !important; display: none !important; align-items: center !important; gap: 10px !important; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) !important; background: var(--c-tarjeta) !important; border-top: 1px solid var(--c-linea) !important; box-shadow: 0 -6px 24px rgba(16,36,63,.1) !important; transform: translateY(110%) !important; visibility: hidden !important; transition: transform 280ms cubic-bezier(.22,.8,.35,1), visibility 0s 280ms !important; }
   ${R} .th-bar__b.mostrar{ transform: translateY(0) !important; visibility: visible !important; transition: transform 280ms cubic-bezier(.22,.8,.35,1) !important; }
   ${R} .th-bar__b .th__btn{ min-height: 52px !important; }
   ${R} .th-bar__wa{ position: fixed !important; right: 14px !important; bottom: 96px !important; z-index: 65 !important; display: grid !important; place-items: center !important; width: 56px !important; height: 56px !important; border-radius: 50% !important; background: {{ section.settings.color_whatsapp }} !important; color: #FFFFFF !important; box-shadow: 0 8px 22px rgba(0,0,0,.2) !important; }
