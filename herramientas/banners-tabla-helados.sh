@@ -18,6 +18,6 @@ bash $H/banner.sh "$g/yogur.png"    "$o/tovelya-helados-b6-yogur.jpg"    "Otra r
 bash $H/banner.sh "$g/servir.png"   "$o/tovelya-helados-b7-servir.jpg"   "La recompensa"     "Hecho por ellos"    "y para ellos"    "Un rato juntos, lejos del celular." 30
 bash $H/banner.sh "$g/verde.png"    "$o/tovelya-helados-b8-verde.jpg"    "Dos colores"       "Rosado o verde"     "según haya"      "Te llega el color disponible ese día." 50
 bash $H/banner-lista.sh "$C/ancho-sabores.jpg" "$o/tovelya-helados-b9-packs.jpg" "Packs" "Una para la casa" "otra para regalar" \
-  "1 tabla: \$59.900" "2 tablas: \$94.900" "3 tablas: \$129.900" "Envío gratis en todos"
+  "1 tabla: \$79.900" "2 tablas: \$129.900" "3 tablas: \$179.900" "Envío gratis en todos"
 bash $H/banner.sh "$ENTREGA"        "$o/tovelya-helados-b10-pago.jpg"    "Pago contra entrega" "No pagas nada"   "hasta recibirlo" "Envío gratis a toda Colombia." 30
 ls "$o"

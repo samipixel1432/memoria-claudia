@@ -32,7 +32,7 @@
         <button type="button" class="tov-q__b" role="radio" data-v="{{ v.id }}" aria-checked="{% if v.id == actual.id %}true{% else %}false{% endif %}">
           {%- if forloop.index == 2 and section.settings.etiqueta_2 != blank -%}<i>{{ section.settings.etiqueta_2 }}</i>{%- endif -%}
           {%- if forloop.last and forloop.length > 2 and section.settings.etiqueta_ultimo != blank -%}<i>{{ section.settings.etiqueta_ultimo }}</i>{%- endif -%}
-          <span><b>{{ v.title }}</b>{%- if n > 1 -%}<small>{{ v.price | divided_by: n | divided_by: 100 | times: 100 | money_without_trailing_zeros }} cada uno</small>{%- else -%}<small>Envío gratis</small>{%- endif -%}</span>
+          <span><b>{{ v.title }}</b>{%- if n > 1 -%}<small>{{ v.price | divided_by: n | plus: 50 | divided_by: 100 | times: 100 | money_without_trailing_zeros }} cada uno</small>{%- else -%}<small>Envío gratis</small>{%- endif -%}</span>
           <em>{{ v.price | money_without_trailing_zeros }}</em>
         </button>
       {%- endfor -%}
