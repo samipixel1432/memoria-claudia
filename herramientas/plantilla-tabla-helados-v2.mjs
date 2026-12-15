@@ -2,6 +2,8 @@
 // fotos deslizables arriba, selector de 1/2/3 tablas, confianza, 10 banners con un botón cada 2, formulario, cierre y barra.
 // Versión mezcla (2026-12-15, Samuel: "haz una combinación entre ambas... la landing se acaba de una"): entre cada grupo de 2 banners
 // van las secciones de texto de la v1 (problema, beneficios, fotos, comparación, garantía y preguntas) con colores de Tovelya.
+// Sin topbar ni cabecera propias (Samuel, 2026-12-15: le gusta más el encabezado normal de la tienda, con la canasta).
+// OJO: la sección tovelya-cepillo-v2-topbar ESCONDE el encabezado del tema; por eso no va.
 // Reemplaza la v1 rosada (secciones tovelya-helados-*, que siguen en el tema sin usarse). Uso: node plantilla-tabla-helados-v2.mjs <salida.json>
 import { writeFileSync } from 'node:fs';
 const img = (f) => `shopify://shop_images/tovelya-helados-${f}.jpg`;
@@ -104,6 +106,6 @@ const t = {
       f3: { type: 'enlace', settings: { texto: 'Garantía y devoluciones', enlace: '/policies/refund-policy' } } }, block_order: ['f1', 'f2', 'f3'], settings: { logo: 'shopify://shop_images/tovelya-logo-white.png' } },
     barracompra: { type: 'tovelya-cepillo-v2-barracompra', settings: { etiqueta: 'Desde · pagas al recibir', precio: P, precio_anterior: '', aria_precio_anterior: '', texto_boton: 'Elegir cuántas', variant_id: V, url_boton: '#cantidad' } }
   },
-  order: ['topbar', 'cabecera', 'hero', 'cantidad', 'confianza', 'img_a', 'problema', 'solucion', 'img_b', 'demo', 'img_c', 'compara', 'img_d', 'garantia', 'img_e', 'faq', 'pedido', 'ctafinal', 'footer', 'barracompra']
+  order: ['hero', 'cantidad', 'confianza', 'img_a', 'problema', 'solucion', 'img_b', 'demo', 'img_c', 'compara', 'img_d', 'garantia', 'img_e', 'faq', 'pedido', 'ctafinal', 'footer', 'barracompra']
 };
 writeFileSync(process.argv[2], JSON.stringify(t) + '\n');
