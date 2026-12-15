@@ -384,3 +384,31 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
 - **Fundas: packs más caros (2026-12-07, aprobado por Samuel):** 1 funda $49.900 (igual), 2 → **$74.900**, 4 → **$109.900**, 6 → **$139.900**. Ganancia aproximada antes de publicidad: $31.900, $45.400 y $53.700.
   - Se cambiaron las 36 variantes en vivo, el banner `tovelya-funda-b8-packs` (mismo archivo, reemplazado) y los textos de la plantilla.
   - El selector toma los precios de Shopify solo.
+
+## Tabla para hacer helados — landing de prueba con el brief nuevo (2026-12-15)
+- **Dropi:** ID 2117966, proveedor Gold Stone, bodega Bogotá.
+  - Costo $19.000 (Dropi sugiere $35.000).
+  - Colores: rosado (variación 2070380) y verde (2070381); el blanco está agotado. El proveedor dice que no se escoge color.
+- **Flete real:** 1 = $21.730, 2 = $23.159 y 3 = $25.079.
+- **Precios con la regla de packs:**
+
+  | Pack | Precio | Ganancia aprox. antes de publicidad |
+  |---|---|---|
+  | 1 | $59.900 | $19.200 |
+  | 2 | $94.900 | $33.700 |
+  | 3 | $129.900 | $47.800 |
+
+  El "ahorras" se calcula contra comprar cada unidad suelta. Es real, no un descuento inventado.
+- **El brief:** Samuel mandó un PDF ("Landing de prueba: libro bilingüe") con otra forma de hacer landings:
+  - Un solo archivo HTML, móvil primero.
+  - 12 secciones en orden: barra fija, hero, prueba social sin inventar, problema, solución, demostración, comparación, cómo se usa, oferta por cantidad, garantía, formulario propio con departamento y ciudad, y preguntas.
+  - Barra de pedir abajo y botón flotante de WhatsApp.
+  - Sin enviar datos a un servidor (queda comentado dónde se conecta).
+- **Cómo se hizo:** se aplicó el brief a la tabla de helados con la skill `landing-cro`.
+  - Archivo: `herramientas/landing-prueba-helados.html`. Para reutilizarlo con otro producto se cambia el objeto `CONFIG` y los textos.
+  - 8 fotos con Codex (`herramientas/prompts-helados-2026-12-15.md`), subidas a Shopify Files (`tovelya-helados-*.jpg`) y enlazadas desde el CDN.
+- **Prueba en celular (Playwright):** el total cambia con la oferta, la ciudad depende del departamento y sale la pantalla de gracias. No hay errores ni scroll de lado.
+- **Ojo: el formulario NO manda el pedido a ningún lado** (así lo pide el brief). Para venderla hay dos caminos:
+  - pasarla a secciones de Shopify (skill `landing-a-secciones`) y usar EasySell;
+  - o conectar el formulario a Google Sheets o Dropi.
+- **No se creó el producto en Shopify.**

@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabla para hacer helados en rollitos · Tovelya</title>
+<meta name="description" content="Haz helado en rollitos en casa con la fruta que tú escojas. Pagas al recibir. Envío gratis a toda Colombia.">
+<!--
+  LANDING DE PRUEBA (brief "landing de prueba", 2026-12-15) — Tabla para hacer helados (Dropi 2117966).
+  Un solo archivo: CSS y JS adentro. Móvil primero. Contraentrega Colombia.
+  PARA REUTILIZAR CON OTRO PRODUCTO: cambia solo el objeto CONFIG (al inicio del <script> final),
+  los textos de cada <section> y las URLs de las fotos (buscar "IMG:").
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-paper:#FFF8F4;
+  --color-paper-2:#FFEFF3;
+  --color-white:#FFFFFF;
+  --color-ink:#2B1E2F;
+  --color-ink-soft:#6B5A6E;
+  --color-pink:#E8507A;
+  --color-pink-deep:#C93A63;
+  --color-pink-soft:#FFD6E2;
+  --color-mint:#1FA88F;
+  --color-mint-soft:#D7F4EC;
+  --color-cta:#FF8A1F;
+  --color-cta-2:#FFB547;
+  --color-cta-ink:#2B1E2F;
+  --color-line:#F1DCE3;
+  --color-wa:#25D366;
+  --color-focus:#2E6FD9;
+  --color-dark:#3A1F33;
+  --color-dark-2:#5A2747;
+
+  --font-display:"Baloo 2", "Nunito", system-ui, sans-serif;
+  --font-body:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-xs:8px; --space-sm:12px; --space-md:16px; --space-lg:24px; --space-xl:40px; --space-2xl:56px;
+  --space-page:20px;
+
+  --font-size-base:17px; --font-size-h1:34px; --font-size-h2:28px; --font-size-h3:20px;
+  --font-size-lead:17px; --font-size-btn:17px; --font-size-price:34px; --font-size-small:14px;
+
+  --radius:18px; --radius-sm:12px; --radius-pill:999px;
+  --ease-out:cubic-bezier(.22,.8,.35,1);
+  --dur-fast:150ms; --dur-med:280ms;
+  --topbar-h:38px;
+}
+@media (min-width:750px){ :root{
+  --space-page:32px; --space-xl:56px; --space-2xl:88px;
+  --font-size-base:18px; --font-size-h1:52px; --font-size-h2:38px; --font-size-h3:22px;
+  --font-size-lead:19px; --font-size-price:42px;
+} }
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html,body{ overflow-x:clip; }
+html{ scroll-behavior:smooth; scroll-padding-top:calc(var(--topbar-h) + 12px); }
+body{ margin:0; background:var(--color-paper); color:var(--color-ink); font-family:var(--font-body); font-size:var(--font-size-base); line-height:1.5; -webkit-font-smoothing:antialiased; padding-top:var(--topbar-h); }
+img{ display:block; max-width:100%; height:auto; }
+h1,h2,h3{ font-family:var(--font-display); line-height:1.08; margin:0; letter-spacing:-.01em; overflow-wrap:anywhere; min-width:0; }
+h2{ font-size:var(--font-size-h2); }
+h3{ font-size:var(--font-size-h3); }
+p{ margin:0; }
+.wrap{ max-width:1100px; margin-inline:auto; padding-inline:var(--space-page); }
+.accent{ color:var(--color-pink); }
+.eyebrow{ display:inline-block; margin-bottom:var(--space-sm); padding:4px 12px; border-radius:var(--radius-pill); background:var(--color-pink-soft); color:var(--color-pink-deep); font-weight:800; font-size:var(--font-size-small); }
+.lead{ font-size:var(--font-size-lead); color:var(--color-ink-soft); }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* Botón principal */
+.btn{ position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:58px; padding:14px 18px; border:0; border-radius:var(--radius-pill); background:linear-gradient(135deg, var(--color-cta-2), var(--color-cta)); color:var(--color-cta-ink); font:800 var(--font-size-btn)/1.15 var(--font-family, var(--font-body)); font-family:var(--font-body); text-align:center; text-decoration:none; cursor:pointer; box-shadow:0 10px 24px -12px color-mix(in srgb, var(--color-cta) 80%, transparent); -webkit-tap-highlight-color:transparent; transition:transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.btn:active{ transform:translateY(2px) scale(.98); box-shadow:none; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible{ outline:3px solid var(--color-focus); outline-offset:3px; }
+.btn[disabled]{ opacity:.6; cursor:not-allowed; }
+.riesgo{ margin-top:10px; text-align:center; font-size:var(--font-size-small); color:var(--color-ink-soft); }
+@media (min-width:750px){ .btn{ width:auto; min-width:380px; } }
+
+/* 1. Barra superior fija */
+.topbar{ position:fixed; top:0; inset-inline:0; z-index:70; height:var(--topbar-h); display:flex; align-items:center; justify-content:center; padding-inline:12px; background:linear-gradient(90deg, var(--color-dark), var(--color-dark-2)); color:var(--color-white); font-size:14px; font-weight:800; text-align:center; white-space:nowrap; overflow:hidden; }
+
+/* 2. Hero */
+.hero{ padding:var(--space-md) 0 var(--space-lg); background:linear-gradient(180deg, var(--color-paper-2), var(--color-paper)); }
+.hero__grid{ display:grid; gap:var(--space-md); }
+.hero__media{ position:relative; border-radius:var(--radius); overflow:hidden; aspect-ratio:4/3; background:var(--color-pink-soft); }
+.hero__media img{ width:100%; height:100%; object-fit:cover; }
+.hero__chip{ position:absolute; left:12px; top:12px; padding:6px 12px; border-radius:var(--radius-pill); background:var(--color-white); color:var(--color-ink); font-weight:800; font-size:13px; box-shadow:0 4px 14px rgba(0,0,0,.1); }
+.hero h1{ font-size:var(--font-size-h1); }
+.hero__sub{ margin-top:8px; }
+.precio{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; margin:var(--space-sm) 0; }
+.precio__actual{ font-family:var(--font-display); font-size:var(--font-size-price); font-weight:800; color:var(--color-ink); line-height:1; }
+.precio__nota{ font-size:var(--font-size-small); color:var(--color-ink-soft); font-weight:700; }
+.chip-ahorro{ padding:3px 10px; border-radius:var(--radius-pill); background:var(--color-mint-soft); color:var(--color-mint); font-weight:800; font-size:13px; }
+@media (min-width:750px){ .hero{ padding:var(--space-xl) 0; } .hero__grid{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); align-items:center; gap:var(--space-xl); } .hero__media{ aspect-ratio:1/1; } }
+
+/* 3. Prueba social */
+.social{ padding:var(--space-md) 0 var(--space-lg); }
+.social__fila{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+.social__item{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 6px; border-radius:var(--radius-sm); background:var(--color-white); border:1px solid var(--color-line); font-size:13px; font-weight:800; text-align:center; line-height:1.2; }
+.social__item svg{ width:26px; height:26px; color:var(--color-mint); }
+
+/* 4. Problema */
+.problema{ padding:var(--space-xl) 0; background:linear-gradient(160deg, var(--color-dark), var(--color-dark-2)); color:var(--color-white); }
+.problema h2{ color:var(--color-white); }
+.problema__lista{ display:grid; gap:12px; margin:var(--space-lg) 0 0; padding:0; list-style:none; }
+.problema__lista li{ padding:14px 16px; border-radius:var(--radius-sm); background:color-mix(in srgb, var(--color-white) 9%, transparent); font-size:var(--font-size-lead); }
+.problema__cierre{ margin-top:var(--space-lg); font-family:var(--font-display); font-size:var(--font-size-h3); color:var(--color-pink-soft); }
+
+/* 5. Solución */
+.solucion{ padding:var(--space-xl) 0; }
+.beneficios{ display:grid; gap:var(--space-sm); margin-top:var(--space-lg); }
+.beneficio{ display:grid; grid-template-columns:52px minmax(0,1fr); gap:14px; align-items:center; padding:14px; border-radius:var(--radius); background:var(--color-white); border:1px solid var(--color-line); }
+.beneficio__ico{ display:grid; place-items:center; width:52px; height:52px; border-radius:16px; background:var(--color-pink-soft); color:var(--color-pink-deep); }
+.beneficio__ico svg{ width:28px; height:28px; }
+.beneficio h3{ font-size:19px; }
+.beneficio p{ color:var(--color-ink-soft); font-size:15px; }
+@media (min-width:750px){ .beneficios{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+
+/* 6. Demostración */
+.demo{ padding:var(--space-xl) 0; background:var(--color-paper-2); }
+.demo__track{ display:grid; grid-auto-flow:column; grid-auto-columns:min(78vw, 320px); gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin-top:var(--space-lg); margin-inline:calc(50% - 50vw); padding-inline:calc(50vw - 50%); scroll-padding-inline:calc(50vw - 50%); scrollbar-width:none; }
+.demo__track::-webkit-scrollbar{ display:none; }
+.demo__card{ scroll-snap-align:start; border-radius:var(--radius); overflow:hidden; background:var(--color-white); border:1px solid var(--color-line); }
+.demo__card img{ width:100%; aspect-ratio:1/1; object-fit:cover; }
+.demo__card p{ padding:10px 14px 14px; font-weight:800; }
+.demo__hint{ margin-top:10px; text-align:center; font-size:13px; color:var(--color-ink-soft); }
+
+/* 7. Comparación */
+.compara{ padding:var(--space-xl) 0; }
+.tabla{ width:100%; margin-top:var(--space-lg); border-collapse:separate; border-spacing:0; border-radius:var(--radius); overflow:hidden; background:var(--color-white); border:1px solid var(--color-line); font-size:15px; }
+.tabla th, .tabla td{ padding:12px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--color-line); }
+.tabla tr:last-child th, .tabla tr:last-child td{ border-bottom:0; }
+.tabla thead th{ background:var(--color-ink); color:var(--color-white); font-size:14px; }
+.tabla thead th.tabla__nuestra{ background:var(--color-pink); }
+.tabla tbody th{ font-weight:800; width:30%; }
+.tabla td.tabla__nuestra{ background:color-mix(in srgb, var(--color-pink-soft) 45%, var(--color-white)); font-weight:700; }
+.si{ color:var(--color-mint); font-weight:800; }
+.no{ color:var(--color-pink-deep); font-weight:800; }
+
+/* 8. Cómo se usa */
+.pasos{ padding:var(--space-xl) 0; background:linear-gradient(180deg, var(--color-mint-soft), var(--color-paper)); }
+.pasos__lista{ display:grid; gap:var(--space-md); margin:var(--space-lg) 0; padding:0; list-style:none; counter-reset:paso; }
+.paso{ display:grid; grid-template-columns:120px minmax(0,1fr); gap:14px; align-items:center; }
+.paso img{ width:120px; height:120px; object-fit:cover; border-radius:var(--radius); }
+.paso__num{ display:inline-grid; place-items:center; width:30px; height:30px; margin-bottom:6px; border-radius:50%; background:var(--color-cta); color:var(--color-white); font-weight:800; }
+.paso h3{ font-size:20px; }
+.paso p{ color:var(--color-ink-soft); font-size:15px; }
+@media (min-width:750px){ .pasos__lista{ grid-template-columns:repeat(3, minmax(0,1fr)); } .paso{ grid-template-columns:1fr; } .paso img{ width:100%; height:auto; aspect-ratio:1/1; } }
+
+/* 9. Oferta */
+.oferta{ padding:var(--space-xl) 0; }
+.ofertas{ display:grid; gap:14px; margin-top:var(--space-lg); }
+.of{ position:relative; display:grid; grid-template-columns:24px minmax(0,1fr) auto; gap:12px; align-items:center; width:100%; padding:16px; border-radius:var(--radius); background:var(--color-white); border:2px solid var(--color-line); text-align:left; font-family:var(--font-body); color:var(--color-ink); cursor:pointer; }
+.of__radio{ width:22px; height:22px; border-radius:50%; border:2px solid var(--color-line); }
+.of[aria-checked="true"]{ border-color:var(--color-cta); background:#FFF6EC; box-shadow:0 0 0 4px color-mix(in srgb, var(--color-cta) 18%, transparent); }
+.of[aria-checked="true"] .of__radio{ border:7px solid var(--color-cta); }
+.of__titulo{ display:block; font-size:18px; font-weight:800; }
+.of__det{ display:block; font-size:14px; color:var(--color-ink-soft); }
+.of__precio{ text-align:right; }
+.of__precio b{ display:block; font-family:var(--font-display); font-size:24px; line-height:1; }
+.of__precio s{ font-size:13px; color:var(--color-ink-soft); }
+.of__ahorro{ display:inline-block; margin-top:4px; padding:2px 8px; border-radius:var(--radius-pill); background:var(--color-mint-soft); color:var(--color-mint); font-size:12px; font-weight:800; }
+.of__badge{ position:absolute; top:-12px; left:16px; padding:3px 12px; border-radius:var(--radius-pill); background:var(--color-pink); color:var(--color-white); font-size:12px; font-weight:800; letter-spacing:.03em; }
+.oferta .btn{ margin-top:var(--space-lg); }
+@media (min-width:750px){ .oferta .btn{ margin-inline:auto; } }
+
+/* 10. Garantía */
+.garantia{ padding:var(--space-xl) 0; background:linear-gradient(160deg, var(--color-dark), var(--color-dark-2)); color:var(--color-white); }
+.garantia h2{ color:var(--color-white); }
+.garantia__lista{ display:grid; gap:12px; margin:var(--space-lg) 0; padding:0; list-style:none; }
+.garantia__lista li{ display:grid; grid-template-columns:40px minmax(0,1fr); gap:12px; align-items:start; }
+.garantia__lista svg{ width:32px; height:32px; color:var(--color-cta-2); }
+.garantia__lista b{ display:block; font-size:18px; }
+.garantia__lista span{ color:color-mix(in srgb, var(--color-white) 78%, transparent); font-size:15px; }
+.btn-wa{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:54px; border-radius:var(--radius-pill); background:var(--color-wa); color:var(--color-white); font-weight:800; text-decoration:none; }
+.btn-wa svg{ width:24px; height:24px; }
+@media (min-width:750px){ .btn-wa{ width:auto; min-width:320px; padding-inline:24px; } }
+
+/* 11. Formulario */
+.pedido{ padding:var(--space-xl) 0; background:var(--color-paper-2); }
+.form{ display:grid; gap:14px; margin-top:var(--space-lg); padding:var(--space-lg) var(--space-md); border-radius:var(--radius); background:var(--color-white); border:1px solid var(--color-line); box-shadow:0 18px 40px -28px rgba(58,31,51,.35); }
+.campo{ display:grid; gap:6px; }
+.campo label{ font-weight:800; font-size:15px; }
+.campo input, .campo select{ width:100%; min-height:52px; padding:12px 14px; border:2px solid var(--color-line); border-radius:var(--radius-sm); background:var(--color-white); color:var(--color-ink); font:600 17px/1.2 var(--font-body); }
+.campo input:focus, .campo select:focus{ border-color:var(--color-pink); outline:none; }
+.campo small{ color:var(--color-pink-deep); font-weight:700; font-size:13px; min-height:0; }
+.form__oferta{ display:grid; gap:8px; }
+.form__oferta label{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border:2px solid var(--color-line); border-radius:var(--radius-sm); font-weight:700; cursor:pointer; }
+.form__oferta input{ flex:none; width:20px; height:20px; min-height:0; margin:0 8px 0 0; padding:0; accent-color:var(--color-cta); vertical-align:middle; }
+.form__oferta label > span:first-child{ display:flex; align-items:center; }
+.form__oferta label:has(input:checked){ border-color:var(--color-cta); background:#FFF6EC; }
+.form__total{ display:flex; align-items:baseline; justify-content:space-between; padding:14px 0 0; border-top:2px dashed var(--color-line); font-weight:800; }
+.form__total b{ font-family:var(--font-display); font-size:30px; }
+.form__nota{ text-align:center; font-size:14px; color:var(--color-ink-soft); }
+.gracias{ display:none; margin-top:var(--space-lg); padding:var(--space-xl) var(--space-md); border-radius:var(--radius); background:var(--color-white); border:2px solid var(--color-mint); text-align:center; }
+.gracias svg{ width:56px; height:56px; margin:0 auto 12px; color:var(--color-mint); }
+.gracias.show{ display:block; }
+@media (min-width:750px){ .form, .gracias{ max-width:560px; margin-inline:auto; } }
+
+/* 12. FAQ */
+.faq{ padding:var(--space-xl) 0 var(--space-2xl); }
+.faq__lista{ display:grid; gap:10px; margin-top:var(--space-lg); }
+.faq details{ border-radius:var(--radius-sm); background:var(--color-white); border:1px solid var(--color-line); }
+.faq summary{ display:flex; justify-content:space-between; gap:12px; padding:16px; font-weight:800; cursor:pointer; list-style:none; }
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::after{ content:"+"; font-size:22px; line-height:1; color:var(--color-pink); }
+.faq details[open] summary::after{ content:"–"; }
+.faq details p{ padding:0 16px 16px; color:var(--color-ink-soft); }
+
+/* Footer mínimo */
+.pie{ padding:var(--space-lg) 0 var(--space-2xl); text-align:center; color:var(--color-ink-soft); font-size:13px; }
+
+/* Barra fija abajo (móvil) */
+.buybar{ position:fixed; inset-inline:0; bottom:0; z-index:60; display:none; align-items:center; gap:10px; padding:10px 14px; padding-bottom:calc(10px + env(safe-area-inset-bottom)); background:var(--color-white); border-top:1px solid var(--color-line); box-shadow:0 -6px 24px rgba(43,30,47,.1); transform:translateY(110%); visibility:hidden; transition:transform var(--dur-med) var(--ease-out), visibility 0s var(--dur-med); }
+.buybar.show{ transform:translateY(0); visibility:visible; transition:transform var(--dur-med) var(--ease-out); }
+.buybar .btn{ min-height:52px; font-size:16px; }
+@media (max-width:749px){ .buybar{ display:flex; } body{ padding-bottom:78px; } }
+
+/* WhatsApp flotante */
+.wa{ position:fixed; right:14px; bottom:96px; z-index:65; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:var(--color-wa); color:var(--color-white); box-shadow:0 8px 22px rgba(0,0,0,.2); }
+.wa svg{ width:30px; height:30px; }
+@media (min-width:750px){ .wa{ bottom:24px; } }
+
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ transition-duration:1ms !important; animation-duration:1ms !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-billete" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-camion" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-fresa" viewBox="0 0 24 24"><path d="M12 8c4 0 6.5 2.3 6 6-.5 3.6-3.4 6.5-6 6.5S6.5 17.6 6 14c-.5-3.7 2-6 6-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 5.5l3 2.5 3-2.5M12 8V3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-familia" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="9" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5M13 19c0-2.4 1.5-4 3.5-4s3.5 1.6 3.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-copo" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.6c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A7.9 7.9 0 1 1 12 19.8zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.2z"/></symbol>
+  </defs>
+</svg>
+
+<!-- 1. BARRA SUPERIOR FIJA -->
+<div class="topbar" role="note">🚚 Envío GRATIS a toda Colombia · 💵 Pagas al recibir</div>
+
+<!-- 2. HERO -->
+<section class="hero" data-bloque="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__media">
+      <!-- IMG: foto principal — mamá e hija enrollando helado sobre la tabla (cambiar la URL si hay foto real) -->
+      <img src="https://cdn.shopify.com/s/files/1/0955/3523/5319/files/tovelya-helados-hero.jpg?width=900" alt="Mamá e hija haciendo helado en rollitos con la tabla" width="900" height="900" fetchpriority="high">
+      <span class="hero__chip">Pagas al recibir</span>
+    </div>
+    <div>
+      <span class="eyebrow">Tabla para hacer helados</span>
+      <h1>Helado en rollitos, hecho en casa <span class="accent">en minutos</span></h1>
+      <p class="lead hero__sub">Con la fruta que tú escojas. Sin electricidad: solo la congelas y listo.</p>
+      <div class="precio">
+        <span class="precio__actual" data-precio-1>$59.900</span>
+        <span class="chip-ahorro" data-texto-pack2>Llevando 2: $47.450 c/u</span>
+      </div>
+      <a class="btn" href="#pedido">✅ PEDIR AHORA – PAGO AL RECIBIR</a>
+      <p class="riesgo">No pagas nada ahora · Envío gratis · Te confirmamos por WhatsApp</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PRUEBA SOCIAL CORTA (sin reseñas inventadas) -->
+<section class="social" data-bloque="social">
+  <div class="wrap">
+    <!--
+      RESEÑA REAL: cuando tengas una reseña real de un cliente (con su permiso), pégala aquí, así:
+      <figure class="resena"><blockquote>"Texto real del cliente"</blockquote><figcaption>Nombre, ciudad</figcaption></figure>
+      NO inventar reseñas ni números.
+    -->
+    <div class="social__fila">
+      <div class="social__item"><svg aria-hidden="true"><use href="#i-billete"/></svg>Pagas cuando te llega</div>
+      <div class="social__item"><svg aria-hidden="true"><use href="#i-camion"/></svg>Envío gratis a toda Colombia</div>
+      <div class="social__item"><svg aria-hidden="true"><use href="#i-chat"/></svg>Te confirmamos por WhatsApp</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. EL PROBLEMA -->
+<section class="problema" data-bloque="problema">
+  <div class="wrap">
+    <h2>"Mami, ¿me compras un helado?"</h2>
+    <ul class="problema__lista">
+      <li>Todas las tardes lo mismo, y un helado por niño en la tienda ya no sale barato.</li>
+      <li>Los niños se aburren en la casa y terminan otra vez pegados al celular.</li>
+      <li>Y uno quisiera saber qué es lo que se están comiendo.</li>
+    </ul>
+    <p class="problema__cierre">¿Y si el helado lo hacen ustedes, juntos?</p>
+  </div>
+</section>
+
+<!-- 5. LA SOLUCIÓN -->
+<section class="solucion" data-bloque="solucion">
+  <div class="wrap">
+    <span class="eyebrow">La solución</span>
+    <h2>Helado de heladería, <span class="accent">en tu cocina</span></h2>
+    <div class="beneficios">
+      <div class="beneficio"><span class="beneficio__ico"><svg aria-hidden="true"><use href="#i-reloj"/></svg></span><div><h3>Listo en minutos</h3><p>Viertes la mezcla, la extiendes y en poco tiempo ya la estás enrollando.</p></div></div>
+      <div class="beneficio"><span class="beneficio__ico"><svg aria-hidden="true"><use href="#i-fresa"/></svg></span><div><h3>Tú escoges qué le pones</h3><p>Leche, yogur, fresas, banano, mango o chocolate: lo que haya en la nevera.</p></div></div>
+      <div class="beneficio"><span class="beneficio__ico"><svg aria-hidden="true"><use href="#i-familia"/></svg></span><div><h3>Un plan de tarde con los niños</h3><p>Ellos raspan y enrollan con sus espátulas. Se divierten y se lo comen.</p></div></div>
+      <div class="beneficio"><span class="beneficio__ico"><svg aria-hidden="true"><use href="#i-copo"/></svg></span><div><h3>Sin cables ni pilas</h3><p>No es eléctrica: la dejas en el congelador y queda lista para usar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. DEMOSTRACIÓN (fotos deslizables; cambiar por un video real cuando lo tengas) -->
+<section class="demo" data-bloque="demo">
+  <div class="wrap">
+    <span class="eyebrow">Míralo</span>
+    <h2>Así quedan <span class="accent">tus rollitos</span></h2>
+    <!--
+      VIDEO: cuando tengas un video real del producto funcionando, cambia este carrusel por:
+      <video src="URL_DEL_VIDEO.mp4" autoplay muted loop playsinline style="width:100%;border-radius:18px"></video>
+    -->
+    <div class="demo__track" tabindex="0" aria-label="Fotos del helado en rollitos">
+      <figure class="demo__card" style="margin:0"><img src="https://cdn.shopify.com/s/files/1/0955/3523/5319/files/tovelya-helados-rollos.jpg?width=900" alt="Vaso con rollitos de helado de fresa y vainilla" loading="lazy" width="600" height="600"><p>Rollitos de fresa y vainilla</p></figure>
+      <figure class="demo__card" style="margin:0"><img src="https://cdn.shopify.com/s/files/1/0955/3523/5319/files/tovelya-helados-sabores.jpg?width=900" alt="Tres sabores de helado en rollitos con frutas" loading="lazy" width="600" height="600"><p>Fresa, chocolate y mango</p></figure>
+      <figure class="demo__card" style="margin:0"><img src="https://cdn.shopify.com/s/files/1/0955/3523/5319/files/tovelya-helados-hermanos.jpg?width=900" alt="Dos hermanos haciendo helado juntos" loading="lazy" width="600" height="600"><p>Los niños los hacen solos</p></figure>
+      <figure class="demo__card" style="margin:0"><img src="https://cdn.shopify.com/s/files/1/0955/3523/5319/files/tovelya-helados-kit.jpg?width=900" alt="La tabla con sus dos espátulas" loading="lazy" width="600" height="600"><p>Tabla + 2 espátulas</p></figure>
+    </div>
+    <p class="demo__hint">Desliza para ver más →</p>
+  </div>
+</section>
+
+<!-- 7. COMPARACIÓN -->
+<section class="compara" data-bloque="compara">
+  <div class="wrap">
+    <span class="eyebrow">Haz la cuenta</span>
+    <h2>Tabla de helados vs. <span class="accent">comprar afuera</span></h2>
+    <table class="tabla">
+      <thead><tr><th scope="col"></th><th scope="col" class="tabla__nuestra">Con la tabla</th><th scope="col">Comprar helado</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Qué lleva</th><td class="tabla__nuestra"><span class="si">✓</span> Lo que tú le pongas</td><td><span class="no">✕</span> Lo que traiga</td></tr>
+        <tr><th scope="row">Cuánto pagas</th><td class="tabla__nuestra"><span class="si">✓</span> Una sola vez, y la usas todo el año</td><td><span class="no">✕</span> Cada vez que se antoja</td></tr>
+        <tr><th scope="row">Los niños</th><td class="tabla__nuestra"><span class="si">✓</span> Lo hacen ellos y se divierten</td><td><span class="no">✕</span> Solo se lo comen</td></tr>
+        <tr><th scope="row">Pantallas</th><td class="tabla__nuestra"><span class="si">✓</span> Un rato lejos del celular</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 8. CÓMO SE USA -->
+<section class="pasos" data-bloque="pasos">
+  <div class="wrap">
+    <span class="eyebrow">Así de fácil</span>
+    <h2>Cómo se usa, <span class="accent">en 3 pasos</span></h2>
+    <ol class="pasos__lista">
+      <li class="paso"><img src="https://cdn.shopify.com/s/files/1/0955/3523/5319/files/tovelya-helados-congelar.jpg?width=900" alt="Metiendo la tabla al congelador" loading="lazy" width="400" height="400"><div><span class="paso__num">1</span><h3>Congélala</h3><p>Deja la tabla en el congelador desde la noche anterior.</p></div></li>
+      <li class="paso"><img src="https://cdn.shopify.com/s/files/1/0955/3523/5319/files/tovelya-helados-verter.jpg?width=900" alt="Vertiendo la mezcla de leche y fresas sobre la tabla" loading="lazy" width="400" height="400"><div><span class="paso__num">2</span><h3>Vierte la mezcla</h3><p>Leche o yogur con la fruta que quieras, y extiéndela delgadita.</p></div></li>
+      <li class="paso"><img src="https://cdn.shopify.com/s/files/1/0955/3523/5319/files/tovelya-helados-enrollar.jpg?width=900" alt="Enrollando el helado con la espátula" loading="lazy" width="400" height="400"><div><span class="paso__num">3</span><h3>Raspa y enrolla</h3><p>Con la espátula forma los rollitos y sírvelos.</p></div></li>
+    </ol>
+    <a class="btn" href="#oferta">Quiero hacer helado en casa · $59.900</a>
+    <p class="riesgo">Pagas al recibir · Envío gratis</p>
+  </div>
+</section>
+
+<!-- 9. OFERTA POR CANTIDAD -->
+<section class="oferta" id="oferta" data-bloque="oferta">
+  <div class="wrap">
+    <span class="eyebrow">Escoge tu oferta</span>
+    <h2>Una para la casa, <span class="accent">otra para regalar</span></h2>
+    <div class="ofertas" role="radiogroup" aria-label="Ofertas por cantidad" data-ofertas></div>
+    <a class="btn" href="#pedido" data-btn-oferta>✅ PEDIR AHORA – PAGO AL RECIBIR</a>
+    <p class="riesgo">El color (rosado o verde) depende de la disponibilidad</p>
+  </div>
+</section>
+
+<!-- 10. GARANTÍA Y CONFIANZA -->
+<section class="garantia" data-bloque="garantia">
+  <div class="wrap">
+    <h2>Compra <span style="color:var(--color-cta-2)">sin miedo</span></h2>
+    <ul class="garantia__lista">
+      <li><svg aria-hidden="true"><use href="#i-billete"/></svg><div><b>Pagas cuando te llega</b><span>No pagas nada por adelantado. Pagas en efectivo al recibir.</span></div></li>
+      <li><svg aria-hidden="true"><use href="#i-escudo"/></svg><div><b>Cambio por defecto de fábrica</b><span>Si llega con un defecto de fábrica, te lo cambiamos.</span></div></li>
+      <li><svg aria-hidden="true"><use href="#i-camion"/></svg><div><b>Entrega rápida</b><span>Ciudades principales: 2 a 3 días hábiles. Resto del país: 3 a 6 días hábiles.</span></div></li>
+    </ul>
+    <a class="btn-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
+  </div>
+</section>
+
+<!-- 11. FORMULARIO CONTRAENTREGA -->
+<section class="pedido" id="pedido" data-bloque="pedido">
+  <div class="wrap">
+    <span class="eyebrow">Último paso</span>
+    <h2>Haz tu pedido, <span class="accent">pagas al recibir</span></h2>
+    <p class="lead" style="margin-top:8px">Solo tus datos de entrega. No pagas nada ahora.</p>
+    <form class="form" id="form-pedido" novalidate>
+      <div class="campo"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" autocomplete="name" required placeholder="Ej: Laura Gómez"><small data-error></small></div>
+      <div class="campo"><label for="f-celular">Celular (WhatsApp)</label><input id="f-celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="Ej: 300 123 4567" maxlength="12"><small data-error></small></div>
+      <div class="campo"><label for="f-depto">Departamento</label><select id="f-depto" name="departamento" required><option value="">Escoge tu departamento</option></select><small data-error></small></div>
+      <div class="campo"><label for="f-ciudad">Ciudad o municipio</label><select id="f-ciudad" name="ciudad" required disabled><option value="">Primero escoge el departamento</option></select><small data-error></small></div>
+      <div class="campo" id="campo-otra" hidden><label for="f-otra">Escribe tu municipio</label><input id="f-otra" name="otra_ciudad" placeholder="Nombre del municipio"><small data-error></small></div>
+      <div class="campo"><label for="f-direccion">Dirección y barrio</label><input id="f-direccion" name="direccion" autocomplete="street-address" required placeholder="Ej: Calle 45 # 13-25, barrio Chapinero"><small data-error></small></div>
+      <fieldset class="campo" style="border:0;padding:0;margin:0"><legend style="font-weight:800;font-size:15px;margin-bottom:6px">Tu oferta</legend><div class="form__oferta" data-form-ofertas></div></fieldset>
+      <div class="form__total"><span>Total a pagar al recibir</span><b data-total>$59.900</b></div>
+      <button class="btn" type="submit">CONFIRMAR PEDIDO – PAGO AL RECIBIR</button>
+      <p class="form__nota">Envío gratis · Te escribimos por WhatsApp para confirmar</p>
+    </form>
+    <div class="gracias" id="gracias" role="status" aria-live="polite">
+      <svg aria-hidden="true"><use href="#i-check"/></svg>
+      <h2>¡Pedido recibido!</h2>
+      <p class="lead" style="margin-top:8px">Te escribiremos por WhatsApp para confirmar tu pedido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12. PREGUNTAS FRECUENTES -->
+<section class="faq" data-bloque="faq">
+  <div class="wrap">
+    <span class="eyebrow">Preguntas frecuentes</span>
+    <h2>Lo que más <span class="accent">nos preguntan</span></h2>
+    <div class="faq__lista">
+      <details><summary>¿Cómo pago?</summary><p>En efectivo, cuando el transportador te entrega el pedido. No pagas nada por adelantado.</p></details>
+      <details><summary>¿Cuánto tarda?</summary><p>En ciudades principales, de 2 a 3 días hábiles. En el resto del país, de 3 a 6 días hábiles. Antes de enviarlo te escribimos por WhatsApp.</p></details>
+      <details><summary>¿Para qué edad es?</summary><p>La pueden usar niños desde que puedan manejar una espátula, siempre con un adulto cerca. Los grandes también la disfrutan.</p></details>
+      <details><summary>¿Necesita pilas o electricidad?</summary><p>No. Funciona con frío: la dejas en el congelador y cuando está bien fría ya puedes hacer el helado.</p></details>
+      <details><summary>¿Qué color me llega?</summary><p>Viene en rosado o verde, según la disponibilidad del día. Si tienes preferencia, dínoslo por WhatsApp y te contamos.</p></details>
+      <details><summary>¿Y si llega dañada?</summary><p>Si llega con un defecto de fábrica, te la cambiamos. Escríbenos por WhatsApp con una foto.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="pie"><div class="wrap">Tovelya · Pago contra entrega en Colombia</div></footer>
+
+<!-- Barra fija abajo en el celular -->
+<div class="buybar" id="buybar" aria-label="Pedir ahora">
+  <a class="btn" href="#pedido" tabindex="-1">✅ PEDIR AHORA – PAGO AL RECIBIR</a>
+</div>
+
+<!-- WhatsApp flotante -->
+<a class="wa" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script>
+/* =========================================================
+   CONFIG — lo único que hay que cambiar para otro producto
+   ========================================================= */
+var CONFIG = {
+  producto: 'Tabla para hacer helados',
+  whatsapp: '573232552543',            /* número sin + ni espacios */
+  mensajeWhatsapp: 'Hola, quiero información de la tabla para hacer helados',
+  ofertas: [
+    { id: 1, titulo: '1 tabla',  detalle: 'Tabla + 2 espátulas',            precio: 59900 },
+    { id: 2, titulo: '2 tablas', detalle: 'Una para la casa y otra para regalar', precio: 94900, badge: 'MÁS VENDIDO' },
+    { id: 3, titulo: '3 tablas', detalle: 'Para la familia',                precio: 129900 }
+  ],
+  ofertaInicial: 2
+};
+function pesos(n){ return '$' + Math.round(n).toLocaleString('es-CO').replace(/,/g, '.'); }
+
+/* Oferta por cantidad + formulario (estado compartido solo dentro de este bloque) */
+(function(){
+  var unidad = CONFIG.ofertas[0].precio, elegida = CONFIG.ofertaInicial;
+  var cont = document.querySelector('[data-ofertas]'), contForm = document.querySelector('[data-form-ofertas]');
+  CONFIG.ofertas.forEach(function(o){
+    var lista = unidad * o.id, ahorro = lista - o.precio;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'of'; b.setAttribute('role', 'radio'); b.dataset.id = o.id;
+    b.innerHTML = (o.badge ? '<span class="of__badge">' + o.badge + '</span>' : '') +
+      '<span class="of__radio" aria-hidden="true"></span>' +
+      '<span><span class="of__titulo">' + o.titulo + '</span><span class="of__det">' + o.detalle +
+      (o.id > 1 ? ' · ' + pesos(o.precio / o.id) + ' c/u' : '') + '</span></span>' +
+      '<span class="of__precio">' + (ahorro > 0 ? '<s aria-label="Precio comprando por separado ' + pesos(lista) + '">' + pesos(lista) + '</s>' : '') +
+      '<b>' + pesos(o.precio) + '</b>' + (ahorro > 0 ? '<span class="of__ahorro">Ahorras ' + pesos(ahorro) + '</span>' : '') + '</span>';
+    cont.appendChild(b);
+    var l = document.createElement('label');
+    l.innerHTML = '<span><input type="radio" name="oferta" value="' + o.id + '"> ' + o.titulo + '</span><span>' + pesos(o.precio) + '</span>';
+    contForm.appendChild(l);
+  });
+  function marcar(id){
+    elegida = id;
+    var o = CONFIG.ofertas.filter(function(x){ return x.id === id; })[0];
+    cont.querySelectorAll('.of').forEach(function(b){ b.setAttribute('aria-checked', String(+b.dataset.id === id)); });
+    contForm.querySelectorAll('input').forEach(function(i){ i.checked = (+i.value === id); });
+    document.querySelector('[data-total]').textContent = pesos(o.precio);
+    document.querySelector('[data-btn-oferta]').textContent = '✅ PEDIR ' + o.titulo.toUpperCase() + ' – ' + pesos(o.precio);
+  }
+  cont.addEventListener('click', function(e){ var b = e.target.closest('.of'); if (b) marcar(+b.dataset.id); });
+  contForm.addEventListener('change', function(e){ if (e.target.name === 'oferta') marcar(+e.target.value); });
+  marcar(elegida);
+  var p1 = document.querySelector('[data-precio-1]'); if (p1) p1.textContent = pesos(unidad);
+  var p2 = CONFIG.ofertas[1]; var t2 = document.querySelector('[data-texto-pack2]');
+  if (t2 && p2) t2.textContent = 'Llevando 2: ' + pesos(p2.precio / 2) + ' c/u';
+  window.__ofertaElegida = function(){ return CONFIG.ofertas.filter(function(x){ return x.id === elegida; })[0]; };
+})();
+
+/* Departamentos y ciudades de Colombia (las principales de cada uno + "Otro municipio") */
+(function(){
+  var D = {
+    'Amazonas':['Leticia','Puerto Nariño'],
+    'Antioquia':['Medellín','Bello','Itagüí','Envigado','Sabaneta','La Estrella','Copacabana','Rionegro','Apartadó','Turbo','Caucasia','La Ceja','Marinilla','Girardota','Caldas'],
+    'Arauca':['Arauca','Saravena','Tame'],
+    'Atlántico':['Barranquilla','Soledad','Malambo','Puerto Colombia','Galapa','Sabanalarga','Baranoa'],
+    'Bogotá D.C.':['Bogotá'],
+    'Bolívar':['Cartagena','Magangué','Turbaco','Arjona','El Carmen de Bolívar'],
+    'Boyacá':['Tunja','Duitama','Sogamoso','Chiquinquirá','Paipa'],
+    'Caldas':['Manizales','Villamaría','La Dorada','Chinchiná','Riosucio'],
+    'Caquetá':['Florencia','San Vicente del Caguán'],
+    'Casanare':['Yopal','Aguazul','Villanueva','Tauramena'],
+    'Cauca':['Popayán','Santander de Quilichao','Puerto Tejada','Piendamó'],
+    'Cesar':['Valledupar','Aguachica','Agustín Codazzi','Bosconia'],
+    'Chocó':['Quibdó','Istmina'],
+    'Córdoba':['Montería','Cereté','Lorica','Sahagún','Planeta Rica','Montelíbano'],
+    'Cundinamarca':['Soacha','Chía','Zipaquirá','Facatativá','Fusagasugá','Girardot','Mosquera','Madrid','Funza','Cajicá','Cota','La Calera','Tocancipá','Sopó'],
+    'Guainía':['Inírida'],
+    'Guaviare':['San José del Guaviare'],
+    'Huila':['Neiva','Pitalito','Garzón','La Plata'],
+    'La Guajira':['Riohacha','Maicao','Uribia','San Juan del Cesar'],
+    'Magdalena':['Santa Marta','Ciénaga','Fundación','El Banco'],
+    'Meta':['Villavicencio','Acacías','Granada','Puerto López'],
+    'Nariño':['Pasto','Tumaco','Ipiales','Túquerres'],
+    'Norte de Santander':['Cúcuta','Ocaña','Villa del Rosario','Los Patios','Pamplona'],
+    'Putumayo':['Mocoa','Puerto Asís','Orito'],
+    'Quindío':['Armenia','Calarcá','Montenegro','La Tebaida','Quimbaya'],
+    'Risaralda':['Pereira','Dosquebradas','Santa Rosa de Cabal','La Virginia'],
+    'San Andrés y Providencia':['San Andrés'],
+    'Santander':['Bucaramanga','Floridablanca','Girón','Piedecuesta','Barrancabermeja','San Gil','Socorro'],
+    'Sucre':['Sincelejo','Corozal','Sampués','San Marcos'],
+    'Tolima':['Ibagué','Espinal','Melgar','Honda','Mariquita','Chaparral'],
+    'Valle del Cauca':['Cali','Palmira','Buenaventura','Tuluá','Jamundí','Yumbo','Cartago','Buga','Candelaria'],
+    'Vaupés':['Mitú'],
+    'Vichada':['Puerto Carreño']
+  };
+  var OTRO = '__otro';
+  var sd = document.getElementById('f-depto'), sc = document.getElementById('f-ciudad'), otra = document.getElementById('campo-otra');
+  Object.keys(D).forEach(function(k){ sd.add(new Option(k, k)); });
+  sd.addEventListener('change', function(){
+    sc.innerHTML = ''; otra.hidden = true;
+    if (!sd.value){ sc.add(new Option('Primero escoge el departamento', '')); sc.disabled = true; return; }
+    sc.add(new Option('Escoge tu ciudad o municipio', ''));
+    D[sd.value].forEach(function(c){ sc.add(new Option(c, c)); });
+    sc.add(new Option('Otro municipio', OTRO));
+    sc.disabled = false;
+    if (D[sd.value].length === 1){ sc.value = D[sd.value][0]; }
+  });
+  sc.addEventListener('change', function(){ otra.hidden = sc.value !== OTRO; });
+})();
+
+/* Envío del formulario (por ahora NO manda datos a ningún servidor) */
+(function(){
+  var f = document.getElementById('form-pedido'), gracias = document.getElementById('gracias');
+  function err(id, msg){ var c = document.getElementById(id).closest('.campo'); c.querySelector('[data-error]').textContent = msg || ''; return !msg; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var tel = f.celular.value.replace(/\D/g, '');
+    var otro = f.ciudad.value === '__otro';
+    var ok = [
+      err('f-nombre', f.nombre.value.trim().length < 3 ? 'Escribe tu nombre completo' : ''),
+      err('f-celular', !/^3\d{9}$/.test(tel) ? 'Escribe un celular de 10 números que empiece por 3' : ''),
+      err('f-depto', !f.departamento.value ? 'Escoge tu departamento' : ''),
+      err('f-ciudad', !f.ciudad.value ? 'Escoge tu ciudad' : ''),
+      err('f-otra', otro && f.otra_ciudad.value.trim().length < 3 ? 'Escribe tu municipio' : ''),
+      err('f-direccion', f.direccion.value.trim().length < 6 ? 'Escribe tu dirección con el barrio' : '')
+    ].every(Boolean);
+    if (!ok){ var p = f.querySelector('[data-error]:not(:empty)'); if (p) p.closest('.campo').querySelector('input,select').focus(); return; }
+    var o = window.__ofertaElegida();
+    var pedido = {
+      producto: CONFIG.producto, oferta: o.titulo, total: o.precio,
+      nombre: f.nombre.value.trim(), celular: tel, departamento: f.departamento.value,
+      ciudad: otro ? f.otra_ciudad.value.trim() : f.ciudad.value, direccion: f.direccion.value.trim()
+    };
+    /*
+      AQUÍ SE CONECTA EL PEDIDO (no está conectado):
+      - Opción Shopify: crear el pedido con una app de contraentrega (EasySell) o con un Flow/webhook.
+      - Opción Google Sheets: fetch('URL_DE_TU_APPS_SCRIPT', { method:'POST', body: JSON.stringify(pedido) })
+      - Opción Dropi: su API de pedidos.
+      Mientras no esté conectado, el pedido NO llega a ningún lado.
+    */
+    console.log('Pedido (sin enviar):', pedido);
+    f.style.display = 'none'; gracias.classList.add('show'); gracias.scrollIntoView({ block: 'center' });
+  });
+})();
+
+/* WhatsApp */
+(function(){
+  var url = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.mensajeWhatsapp);
+  document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = url; });
+})();
+
+/* Barra fija abajo: aparece al bajar, se esconde en el formulario */
+(function(){
+  var bar = document.getElementById('buybar'), form = document.getElementById('pedido');
+  if (!bar) return;
+  function revisar(){
+    var r = form.getBoundingClientRect();
+    var enForm = r.top < innerHeight && r.bottom > 0;
+    var ver = scrollY > 1.2 * innerHeight && !enForm;
+    bar.classList.toggle('show', ver);
+    bar.querySelector('a').tabIndex = ver ? 0 : -1;
+  }
+  addEventListener('scroll', revisar, { passive: true }); addEventListener('resize', revisar); revisar();
+})();
+</script>
+</body>
+</html>
