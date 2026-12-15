@@ -1,0 +1,65 @@
+// Plantilla product.tabla-helados v2 (2026-12-15): Samuel pidió el formato del cepillo (el que más le convierte):
+// fotos deslizables arriba, selector de 1/2/3 tablas, confianza, 10 banners con un botón cada 2, formulario, cierre y barra.
+// Reemplaza la v1 rosada (secciones tovelya-helados-*, que siguen en el tema sin usarse). Uso: node plantilla-tabla-helados-v2.mjs <salida.json>
+import { writeFileSync } from 'node:fs';
+const img = (f) => `shopify://shop_images/tovelya-helados-${f}.jpg`;
+const P = '$59.900', V = '52563322011895';
+const PACKS = '1 por $59.900 · 2 por $94.900 · 3 por $129.900';
+const banner = (f, alt) => ({ type: 'imagen', settings: { imagen: img(f), alt } });
+const boton = (texto, nota) => ({ type: 'boton', settings: { texto, precio: 'desde ' + P, nota, enlace: '#cantidad' } });
+const t = {
+  sections: {
+    topbar: { type: 'tovelya-cepillo-v2-topbar', blocks: {
+      t1: { type: 'mensaje', settings: { texto: '🎄 <strong>Llega antes del 24</strong> · Pide hasta el 18 de diciembre', solo_escritorio: false } },
+      t2: { type: 'mensaje', settings: { texto: 'No pagas nada ahora · Pagas cuando te llega', solo_escritorio: true } },
+      t3: { type: 'mensaje', settings: { texto: 'Confirmamos tu pedido por WhatsApp', solo_escritorio: true } } }, block_order: ['t1', 't2', 't3'], settings: {} },
+    cabecera: { type: 'tovelya-cepillo-v2-cabecera', settings: { logo: 'shopify://shop_images/tovelya-logo-horizontal.png', tamano_logo: 32, tamano_logo_movil: 28, texto_boton: 'Pedir', precio_boton: P, variant_id: V, url_boton: '#cantidad', color_fondo: '#FFFFFF' } },
+    hero: { type: 'tovelya-cepillo-v2-hero', blocks: {
+      h1: { type: 'check', settings: { texto: 'Helado en rollitos en pocos minutos' } },
+      h2: { type: 'check', settings: { texto: 'Sin cables ni pilas: va al congelador' } },
+      h3: { type: 'check', settings: { texto: 'Trae la tabla y 2 espátulas' } } }, block_order: ['h1', 'h2', 'h3'],
+      settings: { carrusel: true, etiqueta_carrusel: 'Fotos de la tabla para hacer helados',
+        imagen: img('hero'), miniatura_1: img('real'), miniatura_2: img('rollos'), miniatura_3: img('hermanos'),
+        miniatura_4: img('sabores'), miniatura_5: img('yogur'), miniatura_6: img('verde'),
+        eyebrow: 'Tabla para hacer helados', titulo: 'Helado en rollitos <em>hecho en casa</em>', mostrar_valoracion: false,
+        etiqueta_ahorro: '', etiqueta_confianza: 'Pagas al recibir',
+        entradilla: 'La congelas, viertes leche o yogur con fruta y la enrollas con las espátulas. Un plan de tarde con los niños.',
+        precio: P, precio_anterior: '', aria_precio_anterior: '', ahorro: '', nota_precio: PACKS,
+        texto_boton: 'Pedir contra entrega', precio_boton: '', variant_id: V, url_boton: '#cantidad', texto_boton_2: '',
+        riesgo_1: 'Pagas al recibir', riesgo_2: 'Envío gratis a toda Colombia', riesgo_3: 'Llega antes del 24 de diciembre', metodos_pago: 'Contraentrega, Efectivo',
+        tamano_titulo: 56, tamano_titulo_movil: 34 } },
+    cantidad: { type: 'tovelya-selector-cantidad', settings: { titulo: '¿Cuántas tablas quieres?', ancla: 'cantidad', nota: '🎄 Pide hasta el 18 de diciembre y te llega antes del 24 · No pagas nada ahora' } },
+    confianza: { type: 'tovelya-cepillo-v2-confianza', blocks: {
+      c1: { type: 'item', settings: { icono: 'billete', titulo: 'Pago al recibir', subtitulo: 'Cero pago adelantado' } },
+      c2: { type: 'item', settings: { icono: 'camion', titulo: 'Envío gratis', subtitulo: 'A toda Colombia' } },
+      c3: { type: 'item', settings: { icono: 'chat', titulo: 'Te confirmamos', subtitulo: 'Por WhatsApp antes de enviar' } },
+      c4: { type: 'item', settings: { icono: 'escudo', titulo: 'Compra respaldada', subtitulo: 'Según nuestras políticas' } } }, block_order: ['c1', 'c2', 'c3', 'c4'], settings: {} },
+    imagenes: { type: 'tovelya-imagenes', blocks: {
+      img_1: banner('b1-hero', 'Helado en rollitos hecho en casa'),
+      img_2: banner('b2-ninos', 'Los niños lo hacen solos'),
+      btn_1: boton('Lo quiero', 'Pagas al recibir · Envío gratis'),
+      img_3: banner('b3-sabores', 'Fresa, mango o chocolate'),
+      img_4: banner('b4-incluye', 'Lo que recibes: tabla y 2 espátulas, sin cables ni pilas, rosado o verde según haya'),
+      btn_2: boton('Pedir mi tabla', 'No pagas nada ahora'),
+      img_5: banner('b5-pasos', 'Cómo se usa en 3 pasos: congélala, vierte la mezcla, raspa y enrolla'),
+      img_6: banner('b6-yogur', 'Yogur congelado con frutas'),
+      btn_3: boton('Lo quiero', 'Pagas al recibir · Envío gratis'),
+      img_7: banner('b7-servir', 'Hecho por ellos y para ellos'),
+      img_8: banner('b8-verde', 'Rosado o verde, según haya'),
+      btn_4: boton('Pedir mi tabla', 'No pagas nada ahora'),
+      img_9: banner('b9-packs', 'Packs: 1 tabla $59.900, 2 tablas $94.900, 3 tablas $129.900'),
+      img_10: banner('b10-pago', 'No pagas nada hasta recibirlo'),
+      btn_5: boton('Elegir cuántas', 'Pagas al recibir · Envío gratis · Te confirmamos por WhatsApp') },
+      block_order: ['img_1', 'img_2', 'btn_1', 'img_3', 'img_4', 'btn_2', 'img_5', 'img_6', 'btn_3', 'img_7', 'img_8', 'btn_4', 'img_9', 'img_10', 'btn_5'],
+      settings: { color_fondo: '#F5F9F8', color_cta_texto: '#0F223B', color_nota: '#52637A' } },
+    pedido: { type: 'tovelya-cepillo-v2-pedido', settings: { eyebrow: 'No pagas nada ahora', titulo: 'Pídela hoy y págala cuando llegue', texto: 'Solo tu nombre, celular y dirección. Te escribimos por WhatsApp para confirmar antes de enviarla y pagas en efectivo cuando la tengas en la mano.', texto_boton: 'Pedir contra entrega' } },
+    ctafinal: { type: 'tovelya-cepillo-v2-ctafinal', settings: { eyebrow: 'Pide hasta el 18 de diciembre · Llega antes del 24', titulo: 'Helado en casa <em>con los niños</em>', precio: P, precio_anterior: '', aria_precio_anterior: '', ahorro: '', nota_precio: PACKS, texto_boton: 'Elegir cuántas', precio_boton: '', variant_id: V, url_boton: '#cantidad', riesgo_1: 'Pagas al recibir', riesgo_2: 'Envío gratis', riesgo_3: 'Confirmamos por WhatsApp', metodos_pago: 'Contraentrega, Efectivo' } },
+    footer: { type: 'tovelya-cepillo-v2-footer', blocks: {
+      f1: { type: 'enlace', settings: { texto: 'Privacidad', enlace: '/policies/privacy-policy' } },
+      f2: { type: 'enlace', settings: { texto: 'Términos', enlace: '/policies/terms-of-service' } },
+      f3: { type: 'enlace', settings: { texto: 'Garantía y devoluciones', enlace: '/policies/refund-policy' } } }, block_order: ['f1', 'f2', 'f3'], settings: { logo: 'shopify://shop_images/tovelya-logo-white.png' } },
+    barracompra: { type: 'tovelya-cepillo-v2-barracompra', settings: { etiqueta: 'Desde · pagas al recibir', precio: P, precio_anterior: '', aria_precio_anterior: '', texto_boton: 'Elegir cuántas', variant_id: V, url_boton: '#cantidad' } }
+  },
+  order: ['topbar', 'cabecera', 'hero', 'cantidad', 'confianza', 'imagenes', 'pedido', 'ctafinal', 'footer', 'barracompra']
+};
+writeFileSync(process.argv[2], JSON.stringify(t) + '\n');

@@ -421,4 +421,8 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
     - Detalle real: el marco es muy grueso y redondeado, y las espátulas tienen un mango largo que termina en un **aro alargado abierto**. Las fotos de IA v1 no lo tenían, así que se rehicieron las 8 con la foto real como guía (`herramientas/prompts-helados-v2-2026-12-15.md`) y se reemplazaron con `fileUpdate originalSource` (mismos nombres).
     - 4 fotos nuevas: `verde`, `yogur` (yogur congelado con frutas, como la foto pequeña del proveedor), `servir` (niños comiendo) y `mesa` (mamá mostrando la tabla). Más la foto real `tovelya-helados-real.jpg`, que va de primera en la galería del producto y en el carrusel "Míralo" (8 fotos).
     - El inicio tiene un ajuste "Encuadre vertical de la foto" (25 %) para que no corte las caras.
+  - **v2 de la landing (2026-12-15, Samuel: "acomódalo para que quede así [como el cepillo]... prefiero que sea más de imágenes que texto"):** la plantilla `product.tabla-helados` ahora usa el formato estándar de Tovelya (como el cepillo y el tablero) y no las secciones rosadas:
+    - Fotos deslizables arriba (7: hero, real, rollos, hermanos, sabores, yogur, verde), selector de 1/2/3 tablas, confianza, 10 banners 4:5 con un botón cada 2, formulario, cierre y barra fija. Incluye "Llega antes del 24".
+    - Banners: `herramientas/banners-tabla-helados.sh` (`tovelya-helados-b1…b10`). Plantilla: `herramientas/plantilla-tabla-helados-v2.mjs`.
+    - Las secciones rosadas `tovelya-helados-*` quedan en el tema sin usarse (la v1 se regenera con `herramientas/helados/plantilla-tabla-helados.mjs`).
   - Falta que Samuel toque **Publicar** en el tema 183460331767.
