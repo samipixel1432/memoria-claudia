@@ -1,0 +1,86 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .th-gar{
+    --c-fondo: {{ section.settings.color_fondo }} !important;
+    --c-fondo-2: {{ section.settings.color_fondo_2 }} !important;
+    --c-texto: {{ section.settings.color_texto }} !important;
+    --c-texto-suave: {{ section.settings.color_texto_suave }} !important;
+    --c-acento: {{ section.settings.color_acento }} !important;
+    --c-acento-oscuro: {{ section.settings.color_acento_oscuro }} !important;
+    --c-acento-suave: {{ section.settings.color_acento_suave }} !important;
+    --c-menta: {{ section.settings.color_menta }} !important;
+    --c-menta-suave: {{ section.settings.color_menta_suave }} !important;
+    --c-boton: {{ section.settings.color_boton }} !important;
+    --c-boton-2: {{ section.settings.color_boton_2 }} !important;
+    --c-boton-texto: {{ section.settings.color_boton_texto }} !important;
+    --c-linea: {{ section.settings.color_linea }} !important;
+    --c-tarjeta: {{ section.settings.color_tarjeta }} !important;
+    --t-titulo: {{ section.settings.tamano_titulo_movil }}px !important;
+    --t-texto: {{ section.settings.tamano_texto_movil }}px !important;
+    --t-boton: {{ section.settings.tamano_boton_movil }}px !important;
+    --t-item: {{ section.settings.tamano_item_movil }}px !important;
+    --ancho: {{ section.settings.ancho_contenido }}px !important;
+    padding-top: {{ section.settings.padding_superior_movil }}px !important;
+    padding-bottom: {{ section.settings.padding_inferior_movil }}px !important;
+    background: linear-gradient(180deg, var(--c-fondo), var(--c-fondo-2)) !important;
+    color: var(--c-texto) !important;
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+    font-size: var(--t-texto) !important;
+    line-height: 1.5 !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+  #shopify-section-{{ section.id }} .th-gar :where(h1,h2,h3,h4,h5,p,a,ul,ol,li,b,s,em,strong,span,small,summary,blockquote,figcaption,button,table,th,td,label){ color: inherit !important; font-family: inherit !important; }
+  #shopify-section-{{ section.id }} .th-gar *{ box-sizing: border-box !important; }
+  #shopify-section-{{ section.id }} .th-gar img{ display: block !important; max-width: 100% !important; height: auto !important; }
+  #shopify-section-{{ section.id }} .th-gar p{ margin: 0 !important; }
+  #shopify-section-{{ section.id }} .th-gar .th__wrap{ max-width: var(--ancho) !important; margin-inline: auto !important; padding-inline: 20px !important; }
+  #shopify-section-{{ section.id }} .th-gar .th__h{ margin: 0 !important; font-family: "Baloo 2", "Nunito", system-ui, sans-serif !important; font-size: var(--t-titulo) !important; font-weight: 800 !important; line-height: 1.08 !important; letter-spacing: -.01em !important; overflow-wrap: anywhere !important; }
+  #shopify-section-{{ section.id }} .th-gar .th__h em{ font-style: normal !important; color: var(--c-acento) !important; }
+  #shopify-section-{{ section.id }} .th-gar .th__eyebrow{ display: inline-block !important; margin-bottom: 12px !important; padding: 4px 12px !important; border-radius: 999px !important; background: var(--c-acento-suave) !important; color: var(--c-acento-oscuro) !important; font-weight: 800 !important; font-size: 14px !important; }
+  #shopify-section-{{ section.id }} .th-gar .th__lead{ color: var(--c-texto-suave) !important; }
+  #shopify-section-{{ section.id }} .th-gar .th__btn{ display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; min-height: 58px !important; margin: 0 !important; padding: 14px 18px !important; border: 0 !important; border-radius: 999px !important; background: linear-gradient(135deg, var(--c-boton-2), var(--c-boton)) !important; color: var(--c-boton-texto) !important; font-family: "Nunito", system-ui, sans-serif !important; font-size: var(--t-boton, 17px) !important; font-weight: 800 !important; line-height: 1.15 !important; text-align: center !important; text-decoration: none !important; cursor: pointer !important; box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--c-boton) 80%, transparent) !important; -webkit-tap-highlight-color: transparent !important; transition: transform 150ms cubic-bezier(.22,.8,.35,1), box-shadow 150ms cubic-bezier(.22,.8,.35,1) !important; }
+  #shopify-section-{{ section.id }} .th-gar .th__btn:active{ transform: translateY(2px) scale(.98) !important; box-shadow: none !important; }
+  #shopify-section-{{ section.id }} .th-gar .th__riesgo{ margin-top: 10px !important; text-align: center !important; font-size: 14px !important; color: var(--c-texto-suave) !important; }
+  #shopify-section-{{ section.id }} .th-gar a:focus-visible, #shopify-section-{{ section.id }} .th-gar button:focus-visible, #shopify-section-{{ section.id }} .th-gar summary:focus-visible, #shopify-section-{{ section.id }} .th-gar [tabindex]:focus-visible{ outline: 3px solid #2E6FD9 !important; outline-offset: 3px !important; }
+  #shopify-section-{{ section.id }} .th-gar{ background: linear-gradient(160deg, var(--c-fondo), var(--c-fondo-2)) !important; }
+  #shopify-section-{{ section.id }} .th-gar .th-gar__lista{ display: grid !important; gap: 12px !important; margin: 24px 0 !important; padding: 0 !important; list-style: none !important; }
+  #shopify-section-{{ section.id }} .th-gar .th-gar__lista li{ display: grid !important; grid-template-columns: 40px minmax(0,1fr) !important; gap: 12px !important; align-items: start !important; margin: 0 !important; }
+  #shopify-section-{{ section.id }} .th-gar .th-gar__lista svg{ width: 32px !important; height: 32px !important; color: var(--c-acento) !important; }
+  #shopify-section-{{ section.id }} .th-gar .th-gar__lista b{ display: block !important; font-size: var(--t-item) !important; font-weight: 800 !important; }
+  #shopify-section-{{ section.id }} .th-gar .th-gar__lista span{ color: color-mix(in srgb, #FFFFFF 78%, transparent) !important; }
+  #shopify-section-{{ section.id }} .th-gar .th-gar__wa{ display: flex !important; align-items: center !important; justify-content: center !important; gap: 10px !important; width: 100% !important; min-height: 54px !important; border-radius: 999px !important; background: {{ section.settings.color_whatsapp }} !important; color: #FFFFFF !important; font-size: var(--t-boton) !important; font-weight: 800 !important; text-decoration: none !important; }
+  #shopify-section-{{ section.id }} .th-gar .th-gar__wa svg{ width: 24px !important; height: 24px !important; }
+  @media screen and (min-width: 750px){ #shopify-section-{{ section.id }} .th-gar .th-gar__lista{ grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 24px !important; } #shopify-section-{{ section.id }} .th-gar .th-gar__wa{ width: auto !important; min-width: 320px !important; padding-inline: 24px !important; display: inline-flex !important; } }
+  @media screen and (min-width: 750px){
+    #shopify-section-{{ section.id }} .th-gar{
+      --t-titulo: {{ section.settings.tamano_titulo }}px !important;
+      --t-texto: {{ section.settings.tamano_texto }}px !important;
+      --t-boton: {{ section.settings.tamano_boton }}px !important;
+      --t-item: {{ section.settings.tamano_item }}px !important;
+      padding-top: {{ section.settings.padding_superior }}px !important;
+      padding-bottom: {{ section.settings.padding_inferior }}px !important;
+    }
+    #shopify-section-{{ section.id }} .th-gar .th__wrap{ padding-inline: 32px !important; }
+    #shopify-section-{{ section.id }} .th-gar .th__btn{ width: auto !important; min-width: 380px !important; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }} .th-gar *{ transition-duration: 1ms !important; animation-duration: 1ms !important; scroll-behavior: auto !important; }
+  }
+{%- endstyle -%}
+
+<section class="th-gar th-gar-{{ section.id }}">
+  <div class="th__wrap">
+    <h2 class="th__h">{{ section.settings.titulo }}</h2>
+    <ul class="th-gar__lista">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>{%- case block.settings.icono -%}{%- when 'billete' -%}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>{%- when 'camion' -%}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>{%- when 'chat' -%}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>{%- when 'reloj' -%}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round"/></svg>{%- when 'fresa' -%}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8c4 0 6.5 2.3 6 6-.5 3.6-3.4 6.5-6 6.5S6.5 17.6 6 14c-.5-3.7 2-6 6-6z"/><path d="M9 5.5l3 2.5 3-2.5M12 8V3.5" stroke-linecap="round"/></svg>{%- when 'familia' -%}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="7" r="2.5"/><circle cx="16.5" cy="9" r="2"/><path d="M3.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5M13 19c0-2.4 1.5-4 3.5-4s3.5 1.6 3.5 4" stroke-linecap="round"/></svg>{%- when 'copo' -%}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- when 'escudo' -%}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.2-4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- when 'check' -%}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.2 4.2L19 7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcase -%}<div><b>{{ block.settings.titulo }}</b><span>{{ block.settings.texto }}</span></div></li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.whatsapp != blank -%}
+      <a class="th-gar__wa" href="https://wa.me/{{ section.settings.whatsapp }}?text={{ section.settings.mensaje | url_encode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.6c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A7.9 7.9 0 1 1 12 19.8zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.2-.2z"/></svg>{{ section.settings.texto_whatsapp }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{"name":"Helados · Garantía","tag":"section","settings":[{"type":"inline_richtext","id":"titulo","label":"Título","default":"Compra <em>sin miedo</em>"},{"type":"text","id":"texto_whatsapp","label":"Texto del botón de WhatsApp","default":"Escríbenos por WhatsApp"},{"type":"text","id":"whatsapp","label":"Número de WhatsApp","default":"573232552543","info":"Con indicativo, sin + ni espacios"},{"type":"text","id":"mensaje","label":"Mensaje inicial","default":"Hola, quiero información de la tabla para hacer helados"},{"type":"color","id":"color_whatsapp","label":"Color de WhatsApp","default":"#25D366"},{"type":"header","content":"Tipografía"},{"type":"range","id":"tamano_titulo","label":"Tamaño del título (escritorio)","min":16,"max":80,"step":2,"unit":"px","default":38},{"type":"range","id":"tamano_titulo_movil","label":"Tamaño del título (móvil)","min":16,"max":80,"step":2,"unit":"px","default":28},{"type":"range","id":"tamano_texto","label":"Tamaño del texto (escritorio)","min":12,"max":24,"step":1,"unit":"px","default":16},{"type":"range","id":"tamano_texto_movil","label":"Tamaño del texto (móvil)","min":12,"max":24,"step":1,"unit":"px","default":15},{"type":"range","id":"tamano_boton","label":"Tamaño del botón (escritorio)","min":12,"max":22,"step":1,"unit":"px","default":17},{"type":"range","id":"tamano_boton_movil","label":"Tamaño del botón (móvil)","min":12,"max":22,"step":1,"unit":"px","default":17},{"type":"range","id":"tamano_item","label":"Tamaño del item (escritorio)","min":10,"max":60,"step":1,"unit":"px","default":19},{"type":"range","id":"tamano_item_movil","label":"Tamaño del item (móvil)","min":10,"max":60,"step":1,"unit":"px","default":18},{"type":"header","content":"Espaciado"},{"type":"range","id":"padding_superior","label":"Padding superior (escritorio)","min":0,"max":120,"step":4,"unit":"px","default":56},{"type":"range","id":"padding_inferior","label":"Padding inferior (escritorio)","min":0,"max":120,"step":4,"unit":"px","default":56},{"type":"range","id":"padding_superior_movil","label":"Padding superior (móvil)","min":0,"max":120,"step":4,"unit":"px","default":40},{"type":"range","id":"padding_inferior_movil","label":"Padding inferior (móvil)","min":0,"max":120,"step":4,"unit":"px","default":40},{"type":"header","content":"Layout"},{"type":"range","id":"ancho_contenido","label":"Ancho máximo del contenido","min":600,"max":1800,"step":20,"unit":"px","default":1100},{"type":"header","content":"Colores"},{"type":"color","id":"color_fondo","label":"Fondo","default":"#3A1F33"},{"type":"color","id":"color_fondo_2","label":"Fondo degradado (abajo)","default":"#5A2747"},{"type":"color","id":"color_texto","label":"Texto","default":"#FFFFFF"},{"type":"color","id":"color_texto_suave","label":"Texto suave","default":"#6B5A6E"},{"type":"color","id":"color_acento","label":"Acento (rosado)","default":"#FFB547"},{"type":"color","id":"color_acento_oscuro","label":"Acento oscuro","default":"#C93A63"},{"type":"color","id":"color_acento_suave","label":"Acento suave","default":"#FFD6E2"},{"type":"color","id":"color_menta","label":"Verde","default":"#1FA88F"},{"type":"color","id":"color_menta_suave","label":"Verde suave","default":"#D7F4EC"},{"type":"color","id":"color_boton","label":"Botón (naranja)","default":"#FF8A1F"},{"type":"color","id":"color_boton_2","label":"Botón (degradado)","default":"#FFB547"},{"type":"color","id":"color_boton_texto","label":"Texto del botón","default":"#2B1E2F"},{"type":"color","id":"color_linea","label":"Bordes","default":"#F1DCE3"},{"type":"color","id":"color_tarjeta","label":"Tarjetas","default":"#FFFFFF"}],"blocks":[{"type":"item","name":"Garantía","settings":[{"type":"select","id":"icono","label":"Ícono","default":"billete","options":[{"value":"billete","label":"Billete"},{"value":"camion","label":"Camion"},{"value":"chat","label":"Chat"},{"value":"reloj","label":"Reloj"},{"value":"fresa","label":"Fresa"},{"value":"familia","label":"Familia"},{"value":"copo","label":"Copo"},{"value":"escudo","label":"Escudo"},{"value":"check","label":"Check"}]},{"type":"text","id":"titulo","label":"Título","default":"Pagas cuando te llega"},{"type":"text","id":"texto","label":"Texto","default":"No pagas nada por adelantado."}]}],"max_blocks":6,"presets":[{"name":"Helados · Garantía","blocks":[{"type":"item","settings":{"icono":"billete","titulo":"Pagas cuando te llega","texto":"No pagas nada por adelantado. Pagas en efectivo al recibir."}},{"type":"item","settings":{"icono":"escudo","titulo":"Cambio por defecto de fábrica","texto":"Si llega con un defecto de fábrica, te lo cambiamos."}},{"type":"item","settings":{"icono":"camion","titulo":"Entrega rápida","texto":"Ciudades principales: 2 a 3 días hábiles. Resto del país: 3 a 6 días hábiles."}}]}]}
+{% endschema %}

@@ -408,7 +408,13 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
   - Archivo: `herramientas/landing-prueba-helados.html`. Para reutilizarlo con otro producto se cambia el objeto `CONFIG` y los textos.
   - 8 fotos con Codex (`herramientas/prompts-helados-2026-12-15.md`), subidas a Shopify Files (`tovelya-helados-*.jpg`) y enlazadas desde el CDN.
 - **Prueba en celular (Playwright):** el total cambia con la oferta, la ciudad depende del departamento y sale la pantalla de gracias. No hay errores ni scroll de lado.
-- **Ojo: el formulario NO manda el pedido a ningún lado** (así lo pide el brief). Para venderla hay dos caminos:
-  - pasarla a secciones de Shopify (skill `landing-a-secciones`) y usar EasySell;
-  - o conectar el formulario a Google Sheets o Dropi.
-- **No se creó el producto en Shopify.**
+- El HTML suelto tiene un formulario propio que NO manda el pedido a ningún lado. Por eso se pasó a Shopify (abajo).
+- **Ya está en Shopify (2026-12-15), Samuel dijo "Pasarla a Shopify":**
+  - Producto: Product/10296830787831, handle `tabla-para-hacer-helados`, plantilla `product.tabla-helados`, tipo Cocina, publicado en los 3 canales, con las 8 fotos.
+  - Variantes (opción Cantidad): 1 tabla 52563322011895 ($59.900), 2 tablas 52563322044663 ($94.900), 3 tablas 52563322077431 ($129.900). Costo $19.000 por tabla.
+  - 13 secciones `tovelya-helados-*` en el tema 183460331767 (barra arriba, inicio, confianza, problema, beneficios, fotos, comparación, pasos, ofertas, garantía, pedido, preguntas, barra fija con WhatsApp). Diseño rosado del brief, no el azul de Tovelya.
+  - El formulario propio se cambió por **EasySell**: las ofertas cambian `?variant=` (arranca marcada la de 2 tablas) y los botones de ofertas, pedido y barra fija abren `openTysloForm()`. Los del inicio y pasos bajan a las ofertas. Probado: al marcar 3 tablas el botón dice "PEDIR 3 TABLAS – $129.900" y abre el formulario.
+  - Los precios salen del producto (si se cambian en Shopify, la landing se actualiza sola).
+  - Archivos: `herramientas/helados/generar-secciones.mjs` (genera las secciones) y `herramientas/helados/plantilla-tabla-helados.mjs` (la plantilla).
+  - Subida sin pegar archivos grandes: se suben como .txt con `stagedUploadsCreate` y `themeFilesUpsert` los toma con `body {type: URL}`. Un `text` con `default: ''` hace fallar la sección sin avisar.
+  - Falta que Samuel toque **Publicar** en el tema 183460331767.

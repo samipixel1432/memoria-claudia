@@ -1,0 +1,84 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .th-comp{
+    --c-fondo: {{ section.settings.color_fondo }} !important;
+    --c-fondo-2: {{ section.settings.color_fondo_2 }} !important;
+    --c-texto: {{ section.settings.color_texto }} !important;
+    --c-texto-suave: {{ section.settings.color_texto_suave }} !important;
+    --c-acento: {{ section.settings.color_acento }} !important;
+    --c-acento-oscuro: {{ section.settings.color_acento_oscuro }} !important;
+    --c-acento-suave: {{ section.settings.color_acento_suave }} !important;
+    --c-menta: {{ section.settings.color_menta }} !important;
+    --c-menta-suave: {{ section.settings.color_menta_suave }} !important;
+    --c-boton: {{ section.settings.color_boton }} !important;
+    --c-boton-2: {{ section.settings.color_boton_2 }} !important;
+    --c-boton-texto: {{ section.settings.color_boton_texto }} !important;
+    --c-linea: {{ section.settings.color_linea }} !important;
+    --c-tarjeta: {{ section.settings.color_tarjeta }} !important;
+    --t-titulo: {{ section.settings.tamano_titulo_movil }}px !important;
+    --t-texto: {{ section.settings.tamano_texto_movil }}px !important;
+    --ancho: {{ section.settings.ancho_contenido }}px !important;
+    padding-top: {{ section.settings.padding_superior_movil }}px !important;
+    padding-bottom: {{ section.settings.padding_inferior_movil }}px !important;
+    background: linear-gradient(180deg, var(--c-fondo), var(--c-fondo-2)) !important;
+    color: var(--c-texto) !important;
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+    font-size: var(--t-texto) !important;
+    line-height: 1.5 !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+  #shopify-section-{{ section.id }} .th-comp :where(h1,h2,h3,h4,h5,p,a,ul,ol,li,b,s,em,strong,span,small,summary,blockquote,figcaption,button,table,th,td,label){ color: inherit !important; font-family: inherit !important; }
+  #shopify-section-{{ section.id }} .th-comp *{ box-sizing: border-box !important; }
+  #shopify-section-{{ section.id }} .th-comp img{ display: block !important; max-width: 100% !important; height: auto !important; }
+  #shopify-section-{{ section.id }} .th-comp p{ margin: 0 !important; }
+  #shopify-section-{{ section.id }} .th-comp .th__wrap{ max-width: var(--ancho) !important; margin-inline: auto !important; padding-inline: 20px !important; }
+  #shopify-section-{{ section.id }} .th-comp .th__h{ margin: 0 !important; font-family: "Baloo 2", "Nunito", system-ui, sans-serif !important; font-size: var(--t-titulo) !important; font-weight: 800 !important; line-height: 1.08 !important; letter-spacing: -.01em !important; overflow-wrap: anywhere !important; }
+  #shopify-section-{{ section.id }} .th-comp .th__h em{ font-style: normal !important; color: var(--c-acento) !important; }
+  #shopify-section-{{ section.id }} .th-comp .th__eyebrow{ display: inline-block !important; margin-bottom: 12px !important; padding: 4px 12px !important; border-radius: 999px !important; background: var(--c-acento-suave) !important; color: var(--c-acento-oscuro) !important; font-weight: 800 !important; font-size: 14px !important; }
+  #shopify-section-{{ section.id }} .th-comp .th__lead{ color: var(--c-texto-suave) !important; }
+  #shopify-section-{{ section.id }} .th-comp .th__btn{ display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; min-height: 58px !important; margin: 0 !important; padding: 14px 18px !important; border: 0 !important; border-radius: 999px !important; background: linear-gradient(135deg, var(--c-boton-2), var(--c-boton)) !important; color: var(--c-boton-texto) !important; font-family: "Nunito", system-ui, sans-serif !important; font-size: var(--t-boton, 17px) !important; font-weight: 800 !important; line-height: 1.15 !important; text-align: center !important; text-decoration: none !important; cursor: pointer !important; box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--c-boton) 80%, transparent) !important; -webkit-tap-highlight-color: transparent !important; transition: transform 150ms cubic-bezier(.22,.8,.35,1), box-shadow 150ms cubic-bezier(.22,.8,.35,1) !important; }
+  #shopify-section-{{ section.id }} .th-comp .th__btn:active{ transform: translateY(2px) scale(.98) !important; box-shadow: none !important; }
+  #shopify-section-{{ section.id }} .th-comp .th__riesgo{ margin-top: 10px !important; text-align: center !important; font-size: 14px !important; color: var(--c-texto-suave) !important; }
+  #shopify-section-{{ section.id }} .th-comp a:focus-visible, #shopify-section-{{ section.id }} .th-comp button:focus-visible, #shopify-section-{{ section.id }} .th-comp summary:focus-visible, #shopify-section-{{ section.id }} .th-comp [tabindex]:focus-visible{ outline: 3px solid #2E6FD9 !important; outline-offset: 3px !important; }
+  #shopify-section-{{ section.id }} .th-comp .th-comp__tabla{ width: 100% !important; margin-top: 24px !important; border-collapse: separate !important; border-spacing: 0 !important; border-radius: 18px !important; overflow: hidden !important; background: var(--c-tarjeta) !important; border: 1px solid var(--c-linea) !important; font-size: var(--t-texto) !important; }
+  #shopify-section-{{ section.id }} .th-comp .th-comp__tabla th, #shopify-section-{{ section.id }} .th-comp .th-comp__tabla td{ padding: 12px 10px !important; text-align: left !important; vertical-align: top !important; border: 0 !important; border-bottom: 1px solid var(--c-linea) !important; line-height: 1.35 !important; }
+  #shopify-section-{{ section.id }} .th-comp .th-comp__tabla tr:last-child th, #shopify-section-{{ section.id }} .th-comp .th-comp__tabla tr:last-child td{ border-bottom: 0 !important; }
+  #shopify-section-{{ section.id }} .th-comp .th-comp__tabla thead th{ background: var(--c-texto) !important; color: #FFFFFF !important; font-size: 14px !important; font-weight: 800 !important; }
+  #shopify-section-{{ section.id }} .th-comp .th-comp__tabla thead th.th-comp__n{ background: var(--c-acento) !important; }
+  #shopify-section-{{ section.id }} .th-comp .th-comp__tabla tbody th{ font-weight: 800 !important; width: 30% !important; }
+  #shopify-section-{{ section.id }} .th-comp .th-comp__tabla td.th-comp__n{ background: color-mix(in srgb, var(--c-acento-suave) 45%, #FFFFFF) !important; font-weight: 700 !important; }
+  #shopify-section-{{ section.id }} .th-comp .th-comp__si{ color: var(--c-menta) !important; font-weight: 800 !important; }
+  #shopify-section-{{ section.id }} .th-comp .th-comp__no{ color: var(--c-acento-oscuro) !important; font-weight: 800 !important; }
+  @media screen and (min-width: 750px){ #shopify-section-{{ section.id }} .th-comp .th-comp__tabla th, #shopify-section-{{ section.id }} .th-comp .th-comp__tabla td{ padding: 16px 18px !important; } }
+  @media screen and (min-width: 750px){
+    #shopify-section-{{ section.id }} .th-comp{
+      --t-titulo: {{ section.settings.tamano_titulo }}px !important;
+      --t-texto: {{ section.settings.tamano_texto }}px !important;
+      padding-top: {{ section.settings.padding_superior }}px !important;
+      padding-bottom: {{ section.settings.padding_inferior }}px !important;
+    }
+    #shopify-section-{{ section.id }} .th-comp .th__wrap{ padding-inline: 32px !important; }
+    #shopify-section-{{ section.id }} .th-comp .th__btn{ width: auto !important; min-width: 380px !important; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }} .th-comp *{ transition-duration: 1ms !important; animation-duration: 1ms !important; scroll-behavior: auto !important; }
+  }
+{%- endstyle -%}
+
+<section class="th-comp th-comp-{{ section.id }}">
+  <div class="th__wrap">
+    {%- if section.settings.eyebrow != blank -%}<span class="th__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+    <h2 class="th__h">{{ section.settings.titulo }}</h2>
+    <table class="th-comp__tabla">
+      <thead><tr><th scope="col"></th><th scope="col" class="th-comp__n">{{ section.settings.col_1 }}</th><th scope="col">{{ section.settings.col_2 }}</th></tr></thead>
+      <tbody>
+        {%- for block in section.blocks -%}
+          <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.etiqueta }}</th><td class="th-comp__n"><span class="th-comp__si" aria-hidden="true">✓</span> {{ block.settings.nuestra }}</td><td>{%- if block.settings.otra != blank -%}<span class="th-comp__no" aria-hidden="true">✕</span> {{ block.settings.otra }}{%- else -%}—{%- endif -%}</td></tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% schema %}
+{"name":"Helados · Comparación","tag":"section","settings":[{"type":"text","id":"eyebrow","label":"Etiqueta","default":"Haz la cuenta"},{"type":"inline_richtext","id":"titulo","label":"Título","default":"Tabla de helados vs. <em>comprar afuera</em>"},{"type":"text","id":"col_1","label":"Columna nuestra","default":"Con la tabla"},{"type":"text","id":"col_2","label":"Columna de la competencia","default":"Comprar helado"},{"type":"header","content":"Tipografía"},{"type":"range","id":"tamano_titulo","label":"Tamaño del título (escritorio)","min":16,"max":80,"step":2,"unit":"px","default":38},{"type":"range","id":"tamano_titulo_movil","label":"Tamaño del título (móvil)","min":16,"max":80,"step":2,"unit":"px","default":28},{"type":"range","id":"tamano_texto","label":"Tamaño del texto (escritorio)","min":12,"max":24,"step":1,"unit":"px","default":16},{"type":"range","id":"tamano_texto_movil","label":"Tamaño del texto (móvil)","min":12,"max":24,"step":1,"unit":"px","default":15},{"type":"header","content":"Espaciado"},{"type":"range","id":"padding_superior","label":"Padding superior (escritorio)","min":0,"max":120,"step":4,"unit":"px","default":56},{"type":"range","id":"padding_inferior","label":"Padding inferior (escritorio)","min":0,"max":120,"step":4,"unit":"px","default":56},{"type":"range","id":"padding_superior_movil","label":"Padding superior (móvil)","min":0,"max":120,"step":4,"unit":"px","default":40},{"type":"range","id":"padding_inferior_movil","label":"Padding inferior (móvil)","min":0,"max":120,"step":4,"unit":"px","default":40},{"type":"header","content":"Layout"},{"type":"range","id":"ancho_contenido","label":"Ancho máximo del contenido","min":600,"max":1800,"step":20,"unit":"px","default":1100},{"type":"header","content":"Colores"},{"type":"color","id":"color_fondo","label":"Fondo","default":"#FFF8F4"},{"type":"color","id":"color_fondo_2","label":"Fondo degradado (abajo)","default":"#FFF8F4"},{"type":"color","id":"color_texto","label":"Texto","default":"#2B1E2F"},{"type":"color","id":"color_texto_suave","label":"Texto suave","default":"#6B5A6E"},{"type":"color","id":"color_acento","label":"Acento (rosado)","default":"#E8507A"},{"type":"color","id":"color_acento_oscuro","label":"Acento oscuro","default":"#C93A63"},{"type":"color","id":"color_acento_suave","label":"Acento suave","default":"#FFD6E2"},{"type":"color","id":"color_menta","label":"Verde","default":"#1FA88F"},{"type":"color","id":"color_menta_suave","label":"Verde suave","default":"#D7F4EC"},{"type":"color","id":"color_boton","label":"Botón (naranja)","default":"#FF8A1F"},{"type":"color","id":"color_boton_2","label":"Botón (degradado)","default":"#FFB547"},{"type":"color","id":"color_boton_texto","label":"Texto del botón","default":"#2B1E2F"},{"type":"color","id":"color_linea","label":"Bordes","default":"#F1DCE3"},{"type":"color","id":"color_tarjeta","label":"Tarjetas","default":"#FFFFFF"}],"blocks":[{"type":"fila","name":"Fila","settings":[{"type":"text","id":"etiqueta","label":"Qué se compara","default":"Qué lleva"},{"type":"text","id":"nuestra","label":"Con la tabla","default":"Lo que tú le pongas"},{"type":"text","id":"otra","label":"Comprar helado","default":"Lo que traiga","info":"Vacío = muestra una raya"}]}],"max_blocks":8,"presets":[{"name":"Helados · Comparación","blocks":[{"type":"fila","settings":{"etiqueta":"Qué lleva","nuestra":"Lo que tú le pongas","otra":"Lo que traiga"}},{"type":"fila","settings":{"etiqueta":"Cuánto pagas","nuestra":"Una sola vez, y la usas todo el año","otra":"Cada vez que se antoja"}},{"type":"fila","settings":{"etiqueta":"Los niños","nuestra":"Lo hacen ellos y se divierten","otra":"Solo se lo comen"}},{"type":"fila","settings":{"etiqueta":"Pantallas","nuestra":"Un rato lejos del celular","otra":""}}]}]}
+{% endschema %}
