@@ -440,5 +440,6 @@ Cada una tiene su propia página ("sub-landing") con la plantilla `collection.<s
       - Contador REAL hasta el 18 de diciembre 23:59 (hora Colombia); cuando pasa la fecha se esconde solo junto con el texto de urgencia.
       - NO se copiaron "1.225 vendidos · solo 15 disponibles" ni el "antes $115.000": son inventados.
       - Reutilizable en otros productos con packs (los precios salen de las variantes).
+    - **Videos (2026-12-16, Samuel mandó 5):** el 2.º y el 5.º eran el mismo video, así que se subieron 4: `tovelya-helados-video-rosada/sabores/rollos/regalo.mp4`. Van en un carrusel `tovelya-cepillo-v2-encasa` ("Así se hace el helado en rollitos", se reproducen solos y sin sonido), justo después de la confianza y antes de los banners. Ojo: en algunos videos salen tablas de otros colores (morada, verde agua, blanca) y traen textos de otras tiendas.
     - 2026-12-15, Samuel: "pon que también hay verde": el inicio dice "Rosado o verde" (etiqueta, texto y un check) y la foto verde va de 3.ª en las fotos de arriba y de 2.ª en la galería. El color sigue siendo según disponibilidad (el proveedor no deja escoger).
   - Falta que Samuel toque **Publicar** en el tema 183460331767.

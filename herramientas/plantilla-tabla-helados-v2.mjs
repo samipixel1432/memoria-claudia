@@ -28,6 +28,7 @@ const B = {
   img_10: banner('b10-pago', 'No pagas nada hasta recibirlo'),
   btn_5: boton('Elegir cuántas', 'Pagas al recibir · Envío gratis · Te confirmamos por WhatsApp')
 };
+const clip = (f, nombre, detalle) => ({ type: 'clip', settings: { video: `shopify://files/videos/${f}`, nombre, detalle, sonido: false } });
 const grupo = (ids) => ({ type: 'tovelya-imagenes', blocks: Object.fromEntries(ids.map((k) => [k, B[k]])), block_order: ids,
   settings: { color_fondo: '#F5F9F8', color_cta_texto: '#0F223B', color_nota: '#52637A' } });
 const t = {
@@ -70,6 +71,15 @@ const t = {
       c2: { type: 'item', settings: { icono: 'camion', titulo: 'Envío gratis', subtitulo: 'A toda Colombia' } },
       c3: { type: 'item', settings: { icono: 'chat', titulo: 'Te confirmamos', subtitulo: 'Por WhatsApp antes de enviar' } },
       c4: { type: 'item', settings: { icono: 'escudo', titulo: 'Compra respaldada', subtitulo: 'Según nuestras políticas' } } }, block_order: ['c1', 'c2', 'c3', 'c4'], settings: {} },
+    videos: { type: 'tovelya-cepillo-v2-encasa', blocks: {
+      v1: clip('tovelya-helados-video-rosada.mp4', 'Así se hacen', 'Vierte, raspa y enrolla'),
+      v2: clip('tovelya-helados-video-sabores.mp4', 'Con fruta', 'Banano, moras o lo que haya'),
+      v3: clip('tovelya-helados-video-rollos.mp4', 'Rollitos perfectos', 'Vainilla con galleta'),
+      v4: clip('tovelya-helados-video-regalo.mp4', 'Regalo de Navidad', 'Uno que sí se usa') },
+      block_order: ['v1', 'v2', 'v3', 'v4'],
+      settings: { eyebrow: 'Míralo en video', titulo: 'Así se hace <em>el helado en rollitos</em>', entradilla: 'Videos de la tabla en uso.',
+        etiqueta_carrusel: 'Videos de la tabla para hacer helados', reproducir_todos: true, mostrar_barra: false,
+        ancho_tarjeta: 220, ancho_tarjeta_movil: 168, padding_superior_movil: 48, padding_inferior_movil: 48 } },
     img_a: grupo(['img_1', 'img_2', 'btn_1']),
     problema: { type: 'tovelya-helados-problema', blocks: {
       p1: { type: 'punto', settings: { texto: 'Todas las tardes lo mismo, y un helado por niño en la tienda ya no sale barato.' } },
@@ -119,6 +129,6 @@ const t = {
       f3: { type: 'enlace', settings: { texto: 'Garantía y devoluciones', enlace: '/policies/refund-policy' } } }, block_order: ['f1', 'f2', 'f3'], settings: { logo: 'shopify://shop_images/tovelya-logo-white.png' } },
     barracompra: { type: 'tovelya-cepillo-v2-barracompra', settings: { etiqueta: 'Desde · pagas al recibir', precio: P, precio_anterior: '', aria_precio_anterior: '', texto_boton: 'Elegir cuántas', variant_id: V, url_boton: '#cantidad' } }
   },
-  order: ['anuncio', 'hero', 'cantidad', 'confianza', 'img_a', 'problema', 'solucion', 'img_b', 'demo', 'img_c', 'compara', 'img_d', 'garantia', 'img_e', 'faq', 'pedido', 'ctafinal', 'footer', 'barracompra']
+  order: ['anuncio', 'hero', 'cantidad', 'confianza', 'videos', 'img_a', 'problema', 'solucion', 'img_b', 'demo', 'img_c', 'compara', 'img_d', 'garantia', 'img_e', 'faq', 'pedido', 'ctafinal', 'footer', 'barracompra']
 };
 writeFileSync(process.argv[2], JSON.stringify(t) + '\n');
