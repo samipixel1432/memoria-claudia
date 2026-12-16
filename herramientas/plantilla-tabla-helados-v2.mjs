@@ -127,8 +127,9 @@ const t = {
       f1: { type: 'enlace', settings: { texto: 'Privacidad', enlace: '/policies/privacy-policy' } },
       f2: { type: 'enlace', settings: { texto: 'Términos', enlace: '/policies/terms-of-service' } },
       f3: { type: 'enlace', settings: { texto: 'Garantía y devoluciones', enlace: '/policies/refund-policy' } } }, block_order: ['f1', 'f2', 'f3'], settings: { logo: 'shopify://shop_images/tovelya-logo-white.png' } },
+    espera: { type: 'tovelya-espera', settings: { activa: false } },
     barracompra: { type: 'tovelya-cepillo-v2-barracompra', settings: { etiqueta: 'Desde · pagas al recibir', precio: P, precio_anterior: '', aria_precio_anterior: '', texto_boton: 'Elegir cuántas', variant_id: V, url_boton: '#cantidad' } }
   },
-  order: ['anuncio', 'hero', 'cantidad', 'confianza', 'videos', 'img_a', 'problema', 'solucion', 'img_b', 'demo', 'img_c', 'compara', 'img_d', 'garantia', 'img_e', 'faq', 'pedido', 'ctafinal', 'footer', 'barracompra']
+  order: ['anuncio', 'hero', 'cantidad', 'confianza', 'videos', 'img_a', 'problema', 'solucion', 'img_b', 'demo', 'img_c', 'compara', 'img_d', 'garantia', 'img_e', 'faq', 'pedido', 'ctafinal', 'footer', 'barracompra', 'espera']
 };
 writeFileSync(process.argv[2], JSON.stringify(t) + '\n');

@@ -1,0 +1,103 @@
+{%- comment -%}
+  Ventana "¡Espera!" con descuento extra (Samuel, 2026-12-16, copiada de la idea de onstokcolombia).
+  APAGADA por defecto: Samuel está coordinando el presupuesto del descuento. Mientras "activa" esté desmarcada,
+  los clientes NO la ven; solo se ve agregando ?ver_espera=1 al link. No prenderla sin conectar un descuento REAL.
+{%- endcomment -%}
+{%- style -%}
+#shopify-section-{{ section.id }} .tov-es{ position: fixed !important; inset: 0 !important; z-index: 2147483000 !important; display: none !important; align-items: center !important; justify-content: center !important; padding: 20px !important; background: rgba(16,36,63,.55) !important; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif !important; }
+#shopify-section-{{ section.id }} .tov-es.abierta{ display: flex !important; animation: tov-es-fondo 200ms ease-out !important; }
+#shopify-section-{{ section.id }} .tov-es :where(h2,p,b,span,button){ color: inherit !important; font-family: inherit !important; }
+#shopify-section-{{ section.id }} .tov-es *{ box-sizing: border-box !important; }
+#shopify-section-{{ section.id }} .tov-es__caja{ position: relative !important; width: min(100%, 440px) !important; padding: 28px 24px 24px !important; border-radius: 16px !important; background: #FFFFFF !important; color: #111111 !important; text-align: center !important; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45) !important; animation: tov-es-entra 320ms cubic-bezier(.22,.8,.35,1) !important; }
+#shopify-section-{{ section.id }} .tov-es__x{ position: absolute !important; top: 8px !important; right: 10px !important; width: 40px !important; height: 40px !important; border: 0 !important; background: none !important; font-size: 26px !important; line-height: 1 !important; color: #6B7280 !important; cursor: pointer !important; }
+#shopify-section-{{ section.id }} .tov-es__a{ margin: 0 !important; font-size: 15px !important; font-weight: 800 !important; }
+#shopify-section-{{ section.id }} .tov-es__b{ margin: 6px 0 0 !important; font-size: 15px !important; }
+#shopify-section-{{ section.id }} .tov-es__h{ margin: 18px 0 0 !important; font-size: 21px !important; font-weight: 800 !important; line-height: 1.2 !important; letter-spacing: .02em !important; text-transform: uppercase !important; }
+#shopify-section-{{ section.id }} .tov-es__estrella{ display: grid !important; place-items: center !important; width: 160px !important; height: 160px !important; margin: 16px auto !important; background: linear-gradient(135deg, {{ section.settings.color_1 }}, {{ section.settings.color_2 }}) !important; clip-path: polygon(50% 0%,57% 11%,69% 4%,72% 17%,85% 15%,83% 28%,96% 31%,89% 43%,100% 50%,89% 57%,96% 69%,83% 72%,85% 85%,72% 83%,69% 96%,57% 89%,50% 100%,43% 89%,31% 96%,28% 83%,15% 85%,17% 72%,4% 69%,11% 57%,0% 50%,11% 43%,4% 31%,17% 28%,15% 15%,28% 17%,31% 4%,43% 11%) !important; animation: tov-es-gira 6s linear infinite !important; }
+#shopify-section-{{ section.id }} .tov-es__estrella span{ color: #FFFFFF !important; font-size: 40px !important; font-weight: 800 !important; animation: tov-es-gira 6s linear infinite reverse !important; }
+#shopify-section-{{ section.id }} .tov-es__q{ margin: 4px 0 18px !important; font-size: 16px !important; }
+#shopify-section-{{ section.id }} .tov-es__si{ display: block !important; width: 100% !important; padding: 16px 14px !important; border: 0 !important; border-radius: 999px !important; background: linear-gradient(90deg, {{ section.settings.color_1 }}, {{ section.settings.color_2 }}) !important; color: #FFFFFF !important; font-size: 18px !important; font-weight: 800 !important; line-height: 1.25 !important; text-transform: uppercase !important; cursor: pointer !important; box-shadow: 0 14px 28px -12px rgba(255,46,99,.7) !important; animation: tov-es-late 1.6s ease-in-out infinite !important; }
+#shopify-section-{{ section.id }} .tov-es__no{ display: block !important; width: 100% !important; margin-top: 14px !important; padding: 13px !important; border: 2px solid #111111 !important; border-radius: 999px !important; background: #FFFFFF !important; color: #111111 !important; font-size: 16px !important; font-weight: 800 !important; cursor: pointer !important; }
+#shopify-section-{{ section.id }} .tov-es__aviso{ margin: 12px 0 0 !important; font-size: 12px !important; color: #B91C1C !important; font-weight: 700 !important; }
+#shopify-section-{{ section.id }} button:focus-visible{ outline: 3px solid #2E6FD9 !important; outline-offset: 3px !important; }
+@keyframes tov-es-fondo{ from{ opacity: 0; } to{ opacity: 1; } }
+@keyframes tov-es-entra{ from{ transform: translateY(20px) scale(.94); opacity: 0; } to{ transform: none; opacity: 1; } }
+@keyframes tov-es-gira{ to{ transform: rotate(360deg); } }
+@keyframes tov-es-late{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce){ #shopify-section-{{ section.id }} .tov-es *{ animation: none !important; } }
+{%- endstyle -%}
+
+<div class="tov-es tov-es-{{ section.id }}" role="dialog" aria-modal="true" aria-labelledby="tov-es-h-{{ section.id }}" data-activa="{{ section.settings.activa }}" data-espera="{{ section.settings.segundos }}">
+  <div class="tov-es__caja">
+    <button type="button" class="tov-es__x" data-es-cerrar aria-label="{{ section.settings.texto_no | escape }}">×</button>
+    <p class="tov-es__a">{{ section.settings.texto_espera }}</p>
+    <p class="tov-es__b">{{ section.settings.texto_oferta }}</p>
+    <h2 class="tov-es__h" id="tov-es-h-{{ section.id }}">{{ section.settings.titulo }}</h2>
+    <div class="tov-es__estrella" aria-hidden="true"><span>{{ section.settings.porcentaje }}</span></div>
+    <p class="tov-es__q">{{ section.settings.pregunta }}</p>
+    <button type="button" class="tov-es__si" data-es-si>{{ section.settings.texto_boton }}</button>
+    <button type="button" class="tov-es__no" data-es-cerrar>{{ section.settings.texto_no }}</button>
+    {%- unless section.settings.activa -%}<p class="tov-es__aviso" data-es-aviso hidden>Vista previa: esta ventana está apagada para los clientes y todavía no aplica ningún descuento.</p>{%- endunless -%}
+  </div>
+</div>
+
+<script>
+  (function(){
+    var root = document.querySelector('.tov-es-{{ section.id }}');
+    if (!root || root.dataset.init) return;
+    root.dataset.init = '1';
+    var activa = root.dataset.activa === 'true';
+    var preview = /[?&]ver_espera=1/.test(location.search);
+    if (!activa && !preview) return;
+    var clave = 'tov-espera-vista', vista = false;
+    try { vista = sessionStorage.getItem(clave) === '1'; } catch (e) {}
+    function abrir(){
+      if (root.classList.contains('abierta')) return;
+      if (!preview && vista) return;
+      vista = true; try { sessionStorage.setItem(clave, '1'); } catch (e) {}
+      var av = root.querySelector('[data-es-aviso]'); if (av) av.hidden = false;
+      root.classList.add('abierta');
+      var b = root.querySelector('[data-es-si]'); if (b) b.focus();
+    }
+    function cerrar(){ root.classList.remove('abierta'); }
+    root.addEventListener('click', function(e){
+      if (e.target === root || e.target.closest('[data-es-cerrar]')){ cerrar(); return; }
+      if (e.target.closest('[data-es-si]')){
+        cerrar();
+        if (typeof window.openTysloForm === 'function'){ try { window.openTysloForm(); } catch (err) {} return; }
+        var c = document.getElementById('cantidad'); if (c) c.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+    addEventListener('keydown', function(e){ if (e.key === 'Escape') cerrar(); });
+    if (preview){ setTimeout(abrir, 1500); return; }
+    var listo = false;
+    setTimeout(function(){ listo = true; }, (parseInt(root.dataset.espera, 10) || 10) * 1000);
+    document.addEventListener('mouseout', function(e){ if (listo && !e.relatedTarget && e.clientY <= 0) abrir(); });
+    var maxY = 0;
+    addEventListener('scroll', function(){
+      maxY = Math.max(maxY, scrollY);
+      if (listo && maxY > 1.5 * innerHeight && maxY - scrollY > 0.8 * innerHeight) abrir();
+    }, { passive: true });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Ventana ¡Espera!",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "activa", "label": "Activa para los clientes", "default": false, "info": "Prenderla SOLO cuando el descuento esté conectado de verdad. Para verla sin prenderla, agrega ?ver_espera=1 al link." },
+    { "type": "range", "id": "segundos", "label": "Segundos antes de poder salir", "min": 3, "max": 60, "step": 1, "default": 10, "unit": "s" },
+    { "type": "text", "id": "texto_espera", "label": "Texto 1", "default": "¡Espera!" },
+    { "type": "text", "id": "texto_oferta", "label": "Texto 2", "default": "¡Tenemos una oferta para ti!" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Obtén un descuento extra en tu pedido:" },
+    { "type": "text", "id": "porcentaje", "label": "Descuento", "default": "5%" },
+    { "type": "text", "id": "pregunta", "label": "Pregunta", "default": "¿Quieres completar tu pedido?" },
+    { "type": "text", "id": "texto_boton", "label": "Texto del botón", "default": "Completa tu pedido con 5% de descuento" },
+    { "type": "text", "id": "texto_no", "label": "Texto de no gracias", "default": "No gracias" },
+    { "type": "color", "id": "color_1", "label": "Degradado (inicio)", "default": "#FF3D2E" },
+    { "type": "color", "id": "color_2", "label": "Degradado (fin)", "default": "#FF1493" }
+  ],
+  "presets": [ { "name": "Ventana ¡Espera!" } ]
+}
+{% endschema %}
