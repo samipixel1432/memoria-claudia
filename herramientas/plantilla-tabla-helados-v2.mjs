@@ -7,8 +7,8 @@
 // Reemplaza la v1 rosada (secciones tovelya-helados-*, que siguen en el tema sin usarse). Uso: node plantilla-tabla-helados-v2.mjs <salida.json>
 import { writeFileSync } from 'node:fs';
 const img = (f) => `shopify://shop_images/tovelya-helados-${f}.jpg`;
-const P = '$84.900', V = '52563322011895';
-const PACKS = '1 por $84.900 · 2 por $134.900 · 3 por $184.900';
+const P = '$79.900', V = '52563322011895';
+const PACKS = '1 por $79.900 · 2 por $129.900 · 3 por $179.900';
 const banner = (f, alt) => ({ type: 'imagen', settings: { imagen: img(f), alt } });
 const boton = (texto, nota) => ({ type: 'boton', settings: { texto, precio: 'desde ' + P, nota, enlace: '#cantidad' } });
 const B = {
@@ -16,15 +16,15 @@ const B = {
   img_2: banner('b2-ninos', 'Los niños lo hacen solos'),
   btn_1: boton('Lo quiero', 'Pagas al recibir · Envío gratis'),
   img_3: banner('b3-sabores', 'Fresa, mango o chocolate'),
-  img_4: banner('b4-incluye', 'Lo que recibes: tabla y 2 espátulas, sin cables ni pilas, rosado o verde según haya'),
+  img_4: banner('b4-incluye', 'Lo que recibes: tabla y 2 espátulas, sin cables ni pilas, color blanco'),
   btn_2: boton('Pedir mi tabla', 'No pagas nada ahora'),
   img_5: banner('b5-pasos', 'Cómo se usa en 3 pasos: congélala, vierte la mezcla, raspa y enrolla'),
   img_6: banner('b6-yogur', 'Yogur congelado con frutas'),
   btn_3: boton('Lo quiero', 'Pagas al recibir · Envío gratis'),
   img_7: banner('b7-servir', 'Hecho por ellos y para ellos'),
-  img_8: banner('b8-verde', 'Rosado o verde, según haya'),
+  img_8: banner('b8-regalo', 'El regalo de Navidad que sí van a usar'),
   btn_4: boton('Pedir mi tabla', 'No pagas nada ahora'),
-  img_9: banner('b9-packs', 'Packs: 1 tabla $84.900, 2 tablas $134.900, 3 tablas $184.900'),
+  img_9: banner('b9-packs', 'Packs: 1 tabla $79.900, 2 tablas $129.900, 3 tablas $179.900'),
   img_10: banner('b10-pago', 'No pagas nada hasta recibirlo'),
   btn_5: boton('Elegir cuántas', 'Pagas al recibir · Envío gratis · Te confirmamos por WhatsApp')
 };
@@ -46,13 +46,13 @@ const t = {
     hero: { type: 'tovelya-cepillo-v2-hero', blocks: {
       h1: { type: 'check', settings: { texto: 'Helado en rollitos en pocos minutos' } },
       h2: { type: 'check', settings: { texto: 'Sin cables ni pilas: va al congelador' } },
-      h3: { type: 'check', settings: { texto: 'Viene en rosado o en verde' } } }, block_order: ['h1', 'h2', 'h3'],
+      h3: { type: 'check', settings: { texto: 'Trae la tabla y 2 espátulas' } } }, block_order: ['h1', 'h2', 'h3'],
       settings: { carrusel: true, etiqueta_carrusel: 'Fotos de la tabla para hacer helados',
-        imagen: img('hero'), miniatura_1: img('real'), miniatura_2: img('verde'), miniatura_3: img('rollos'),
+        imagen: img('hero'), miniatura_1: img('real'), miniatura_2: img('regalo'), miniatura_3: img('rollos'),
         miniatura_4: img('hermanos'), miniatura_5: img('sabores'), miniatura_6: img('yogur'),
-        eyebrow: 'Tabla para hacer helados · Rosado o verde', titulo: 'Helado en rollitos <em>hecho en casa</em>', mostrar_valoracion: false,
+        eyebrow: 'Tabla para hacer helados', titulo: 'Helado en rollitos <em>hecho en casa</em>', mostrar_valoracion: false,
         etiqueta_ahorro: '', etiqueta_confianza: 'Pagas al recibir',
-        entradilla: 'Viene en rosado o en verde, con 2 espátulas. La congelas, viertes leche o yogur con fruta y la enrollas. Un plan de tarde con los niños.',
+        entradilla: 'Viene con 2 espátulas. La congelas, viertes leche o yogur con fruta y la enrollas. Un plan de tarde con los niños.',
         precio: P, precio_anterior: '', aria_precio_anterior: '', ahorro: '', nota_precio: PACKS,
         texto_boton: 'Pedir contra entrega', precio_boton: '', variant_id: V, url_boton: '#cantidad', texto_boton_2: '',
         riesgo_1: 'Pagas al recibir', riesgo_2: 'Envío gratis a toda Colombia', riesgo_3: 'Llega antes del 24 de diciembre', metodos_pago: 'Contraentrega, Efectivo',
@@ -92,14 +92,14 @@ const t = {
       s4: { type: 'beneficio', settings: { icono: 'copo', titulo: 'Sin cables ni pilas', texto: 'No es eléctrica: la dejas en el congelador y queda lista para usar.' } } }, block_order: ['s1', 's2', 's3', 's4'], settings: {} },
     img_b: grupo(['img_3', 'img_4', 'btn_2']),
     demo: { type: 'tovelya-helados-demo', blocks: Object.fromEntries([
-      ['real', 'La tabla rosada con sus 2 espátulas, foto real del producto', 'Foto real: tabla + 2 espátulas'],
+      ['real', 'La tabla blanca con sus 2 espátulas, foto real del producto', 'Foto real: tabla + 2 espátulas'],
       ['rollos', 'Vaso con rollitos de helado de fresa y vainilla', 'Rollitos de fresa y vainilla'],
       ['sabores', 'Tres sabores de helado en rollitos con frutas', 'Fresa, chocolate y mango'],
       ['hermanos', 'Dos hermanos haciendo helado juntos', 'Los niños los hacen solos'],
       ['servir', 'Niños comiendo sus rollitos de helado', 'Y después, a comérselos'],
       ['yogur', 'Yogur congelado con frutas hecho en la tabla', 'También: yogur congelado con frutas'],
       ['mesa', 'Mamá mostrando la tabla', 'Se guarda en el congelador'],
-      ['verde', 'La tabla en color verde', 'Viene en rosado o verde']
+      ['regalo', 'Niña abriendo la tabla de regalo en Navidad', 'El regalo que sí van a usar']
     ].map(([f, alt, texto], i) => [`d${i + 1}`, { type: 'foto', settings: { imagen: img(f), alt, texto } }])), block_order: ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8'], settings: {} },
     img_c: grupo(['img_5', 'img_6', 'btn_3']),
     compara: { type: 'tovelya-helados-compara', blocks: {
@@ -118,7 +118,7 @@ const t = {
       ['¿Cuánto tarda?', 'En ciudades principales, de 2 a 3 días hábiles. En el resto del país, de 3 a 6 días hábiles. Antes de enviarlo te escribimos por WhatsApp.'],
       ['¿Para qué edad es?', 'La pueden usar niños desde que puedan manejar una espátula, siempre con un adulto cerca. Los grandes también la disfrutan.'],
       ['¿Necesita pilas o electricidad?', 'No. Funciona con frío: la dejas en el congelador y cuando está bien fría ya puedes hacer el helado.'],
-      ['¿Qué color me llega?', 'Viene en rosado o verde, según la disponibilidad del día. Si tienes preferencia, dínoslo por WhatsApp y te contamos.'],
+      ['¿Qué color me llega?', 'Viene en color blanco, con sus 2 espátulas blancas.'],
       ['¿Y si llega dañada?', 'Si llega con un defecto de fábrica, te la cambiamos. Escríbenos por WhatsApp con una foto.']
     ].map(([q, a], i) => [`f${i + 1}`, { type: 'pregunta', settings: { pregunta: q, respuesta: `<p>${a}</p>` } }])), block_order: ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'], settings: { pie: '', padding_inferior_movil: 40, padding_inferior: 56 } },
     pedido: { type: 'tovelya-cepillo-v2-pedido', settings: { eyebrow: 'No pagas nada ahora', titulo: 'Pídela hoy y págala cuando llegue', texto: 'Solo tu nombre, celular y dirección. Te escribimos por WhatsApp para confirmar antes de enviarla y pagas en efectivo cuando la tengas en la mano.', texto_boton: 'Pedir contra entrega' } },
