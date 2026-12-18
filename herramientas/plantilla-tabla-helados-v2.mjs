@@ -7,8 +7,8 @@
 // Reemplaza la v1 rosada (secciones tovelya-helados-*, que siguen en el tema sin usarse). Uso: node plantilla-tabla-helados-v2.mjs <salida.json>
 import { writeFileSync } from 'node:fs';
 const img = (f) => `shopify://shop_images/tovelya-helados-${f}.jpg`;
-const P = '$79.900', V = '52563322011895';
-const PACKS = '1 por $79.900 · 2 por $129.900 · 3 por $179.900';
+const P = '$84.900', V = '52563322011895';
+const PACKS = '1 por $84.900 · 2 por $134.900 · 3 por $184.900';
 const banner = (f, alt) => ({ type: 'imagen', settings: { imagen: img(f), alt } });
 const boton = (texto, nota) => ({ type: 'boton', settings: { texto, precio: 'desde ' + P, nota, enlace: '#cantidad' } });
 const B = {
@@ -24,7 +24,7 @@ const B = {
   img_7: banner('b7-servir', 'Hecho por ellos y para ellos'),
   img_8: banner('b8-verde', 'Rosado o verde, según haya'),
   btn_4: boton('Pedir mi tabla', 'No pagas nada ahora'),
-  img_9: banner('b9-packs', 'Packs: 1 tabla $79.900, 2 tablas $129.900, 3 tablas $179.900'),
+  img_9: banner('b9-packs', 'Packs: 1 tabla $84.900, 2 tablas $134.900, 3 tablas $184.900'),
   img_10: banner('b10-pago', 'No pagas nada hasta recibirlo'),
   btn_5: boton('Elegir cuántas', 'Pagas al recibir · Envío gratis · Te confirmamos por WhatsApp')
 };
